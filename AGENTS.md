@@ -199,26 +199,41 @@ curl -I $PRIVACY_POLICY_URL
    - ❌ Exclude: `fix(ci)`, `fix(build)`, `fix(workflow)`, `chore()`, `docs()`, `refactor()`, `test()`
 3. If no user-relevant commits found, use generic message
 
-**Output Format:**
+**Output Format** (all 9 Play Console languages, in the console's order, one block per language):
 ```xml
 <en-US>
 [English release notes - translate commit messages to user-friendly descriptions]
 </en-US>
-
-<fr-FR>
-[French translation - natural French, not literal translation]
-</fr-FR>
-
+<cs-CZ>
+[Czech translation]
+</cs-CZ>
 <de-DE>
-[German translation - natural German, not literal translation]
+[German translation]
 </de-DE>
-
+<es-ES>
+[Spanish translation]
+</es-ES>
+<fr-FR>
+[French translation]
+</fr-FR>
+<it-IT>
+[Italian translation]
+</it-IT>
 <no-NO>
 [Norwegian translation - Play Console uses no-NO, not nb-NO]
 </no-NO>
+<pt-PT>
+[Portuguese (Portugal) translation]
+</pt-PT>
+<sv-SE>
+[Swedish translation]
+</sv-SE>
 ```
 
-**Note**: Norwegian language code is `<no-NO>` on Play Console, even though the app uses `values-nb/` (Bokmål) for Android resources.
+**Notes**:
+- Norwegian language code is `<no-NO>` on Play Console, even though the app uses `values-nb/` (Bokmål) for Android resources.
+- Name screens and options exactly as the app's `strings.xml` does in each language (e.g. "Settings → Advanced options" → fr "Paramètres → Options avancées").
+- Also write the notes to `~/tmp/notes.txt` so they can be pasted without copying from the terminal.
 
 **Translation Guidelines:**
 - Write natural, user-friendly descriptions (not literal commit translations)
@@ -249,12 +264,28 @@ Bad (too technical):
 <en-US>
 Bug fixes and performance improvements.
 </en-US>
-
-<fr-FR>
-Corrections de bugs et améliorations de performance.
-</fr-FR>
-
+<cs-CZ>
+Opravy chyb a zlepšení výkonu.
+</cs-CZ>
 <de-DE>
 Fehlerbehebungen und Leistungsverbesserungen.
 </de-DE>
+<es-ES>
+Corrección de errores y mejoras de rendimiento.
+</es-ES>
+<fr-FR>
+Corrections de bugs et améliorations de performance.
+</fr-FR>
+<it-IT>
+Correzioni di bug e miglioramenti delle prestazioni.
+</it-IT>
+<no-NO>
+Feilrettinger og ytelsesforbedringer.
+</no-NO>
+<pt-PT>
+Correções de erros e melhorias de desempenho.
+</pt-PT>
+<sv-SE>
+Buggfixar och prestandaförbättringar.
+</sv-SE>
 ```
