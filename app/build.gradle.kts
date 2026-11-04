@@ -50,6 +50,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Installs next to the Play Store build (different signature) without touching its data
+            applicationIdSuffix = ".debug"
+        }
         release {
             // Enable all optimizations
             isMinifyEnabled = true
