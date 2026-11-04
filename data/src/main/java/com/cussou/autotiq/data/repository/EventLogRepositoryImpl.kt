@@ -3,43 +3,74 @@ package com.cussou.autotiq.data.repository
 import android.content.Context
 import android.util.Log
 import com.cussou.autotiq.data.local.AutoTiqDatabase
+import com.cussou.autotiq.data.local.DIAGNOSTIC_LOG_ENABLED_KEY
 import com.cussou.autotiq.data.local.dao.EventLogDao
 import com.cussou.autotiq.data.local.entity.EventLogEntity
+import com.cussou.autotiq.data.local.settingsDataStore
 import com.cussou.autotiq.domain.model.EventLogEntry
 import com.cussou.autotiq.domain.model.EventType
 import com.cussou.autotiq.domain.repository.EventLogRepository
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import javax.inject.Inject
 
-class EventLogRepositoryImpl @Inject constructor(
-    private val dao: EventLogDao
+/**
+ * @param isJournalEnabled reads the user's "diagnostic journal" switch; nothing is written while it is off.
+ * @param now clock, injectable for tests.
+ */
+class EventLogRepositoryImpl(
+    private val dao: EventLogDao,
+    private val isJournalEnabled: suspend () -> Boolean,
+    private val now: () -> Long = System::currentTimeMillis,
 ) : EventLogRepository {
 
     companion object {
         private const val TAG = "EventLogRepository"
-        private const val MAX_ENTRIES = 200
+
+        /** Entries older than this are pruned on every write. */
+        const val RETENTION_MS = 7L * 24 * 60 * 60 * 1000
+
+        /** Safety net in case something logs in a loop (a normal week is ~5,000 rows). */
+        const val MAX_ENTRIES = 20_000
     }
 
     override fun getRecentEvents(): Flow<List<EventLogEntry>> {
         return dao.getAll().map { entities -> entities.map { it.toDomain() } }
     }
 
-    override suspend fun log(type: EventType, message: String, replaceSameType: Boolean) {
+    override suspend fun isEnabled(): Boolean {
+        return try {
+            isJournalEnabled()
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to read the diagnostic journal switch", e)
+            false
+        }
+    }
+
+    override suspend fun log(type: EventType, message: String) {
+        if (!isEnabled()) return
         try {
-            if (replaceSameType) {
-                dao.deleteByType(type.name)
-            }
+            val timestamp = now()
             dao.insert(
                 EventLogEntity(
-                    timestamp = System.currentTimeMillis(),
+                    timestamp = timestamp,
                     type = type.name,
                     message = message
                 )
             )
+            dao.deleteOlderThan(timestamp - RETENTION_MS)
             dao.trimTo(MAX_ENTRIES)
         } catch (e: Exception) {
             Log.e(TAG, "Failed to write event log entry", e)
+        }
+    }
+
+    override suspend fun getLatest(type: EventType): EventLogEntry? {
+        return try {
+            dao.getLatestByType(type.name)?.toDomain()
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to read latest $type entry", e)
+            null
         }
     }
 
@@ -66,5 +97,13 @@ class EventLogRepositoryImpl @Inject constructor(
  * Shares the database singleton with the Hilt-provided instance.
  */
 fun Context.eventLog(): EventLogRepository {
-    return EventLogRepositoryImpl(AutoTiqDatabase.getInstance(this).eventLogDao())
+    val appContext = applicationContext
+    return EventLogRepositoryImpl(
+        dao = AutoTiqDatabase.getInstance(appContext).eventLogDao(),
+        isJournalEnabled = { appContext.isDiagnosticJournalEnabled() },
+    )
+}
+
+private suspend fun Context.isDiagnosticJournalEnabled(): Boolean {
+    return settingsDataStore.data.first()[DIAGNOSTIC_LOG_ENABLED_KEY] ?: false
 }

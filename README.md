@@ -41,9 +41,11 @@ This way, you'll never forget to start your journey in Fairtiq, avoiding unneces
   - Configurable vibration on trigger (default: 3 bursts)
   - Screen wake-up even when locked
   - Auto-start on device boot, and automatic restore after an app update
-- **Event Log** (Settings → Event log): on-device journal of the last 200 background events
-  (zone entries/exits, alerts sent or skipped and why, worker runs, restores, errors) with a share button,
-  to understand why an alert was missed without needing adb
+- **Diagnostic log** (Settings → Advanced options, **off by default**): when enabled, an on-device journal
+  of the last 7 days of background activity (zone entries/exits with the triggering fix, alerts sent or skipped
+  and why, every worker check with position/accuracy/nearest zone, zone state changes, device conditions,
+  process restarts, errors). Shared as a text file with a header (versions, settings, zones, permissions)
+  through "Send to developer" (email to dev@cussou.com) or the share sheet. Turning it off deletes it
 - **Configurable Settings**:
   - Position check frequency (seconds or minutes)
   - Proximity distance (meters)
@@ -105,11 +107,12 @@ cd AutoTiq
 
 ```bash
 # Connect your Android device via USB with USB debugging enabled
-# Install the APK
+# Install the APK: the debug build is "AutoTiq Debug" (com.cussou.autotiq.debug) and installs
+# next to the Play Store version without touching its zones
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 # Launch the app
-adb shell am start -n com.autotiq/.MainActivity
+adb shell am start -n com.cussou.autotiq.debug/com.cussou.autotiq.MainActivity
 ```
 
 ## 🚀 Usage
@@ -204,8 +207,9 @@ For detection to keep working without ever opening the app, check these Android 
   When it is on, Android force-stops apps that are not opened for weeks, cancels their geofences and
   scheduled work, and can revoke their permissions.
 
-If an alert is ever missed, open **Settings → Event log** and use the share button: it shows whether the
-geofence fired, and if not alerting, the reason.
+If an alert is ever missed or repeated, enable **Settings → Advanced options → Diagnostic log**, wait for
+the problem to happen again, then open the log and use **Send to developer**: it shows whether the geofence
+fired, how late, with which accuracy, and if not alerting, the reason.
 
 ## 🔒 Permissions
 
@@ -284,7 +288,8 @@ AutoTiq follows Clean Architecture principles with 3 distinct layers:
 - `ui/onboarding/` - Guided permission setup
 - `ui/map/` - Map screen with OpenStreetMap
 - `ui/settings/` - Settings screen
-- `ui/eventlog/` - Event log screen
+- `ui/eventlog/` - Diagnostic log screen (filters, send to developer, share)
+- `diagnostics/` - Diagnostic log details (location, device conditions, process exits) and text report
 - `geofence/` - Geofence registration, transition receiver (ENTER/EXIT) and alert helper
 - `receiver/` - Boot / app update receiver that restores geofences and the worker
 - `worker/` - WorkManager for backup background tracking
@@ -310,8 +315,9 @@ AutoTiq follows Clean Architecture principles with 3 distinct layers:
 ```
 AutoTiq/
 ├── app/                    # UI layer
-│   └── src/main/java/com/autotiq/
+│   └── src/main/java/com/cussou/autotiq/
 │       ├── di/            # Dependency injection
+│       ├── diagnostics/   # Diagnostic log details and export report
 │       ├── receiver/      # Boot / app update receiver (restores geofences and worker)
 │       ├── geofence/      # Geofence manager, transition receiver, alert helper
 │       ├── worker/        # Backup location worker (WorkManager)
@@ -325,12 +331,12 @@ AutoTiq/
 │       │   └── theme/     # Compose theme
 │       └── MainActivity.kt
 ├── data/                   # Data layer
-│   └── src/main/java/com/autotiq/data/
+│   └── src/main/java/com/cussou/autotiq/data/
 │       ├── local/         # Room database
 │       ├── repository/    # Repository implementations
 │       └── mapper/        # Mappers
 └── domain/                 # Domain layer (pure Kotlin)
-    └── src/main/java/com/autotiq/domain/
+    └── src/main/java/com/cussou/autotiq/domain/
         ├── model/         # Domain entities
         ├── repository/    # Repository interfaces
         └── usecase/       # Business logic

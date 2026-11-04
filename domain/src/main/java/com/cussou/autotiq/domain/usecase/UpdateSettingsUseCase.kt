@@ -38,4 +38,8 @@ class UpdateSettingsUseCase(
     suspend fun updateTestMode(enabled: Boolean) {
         repository.updateTestModeEnabled(enabled)
     }
+
+    suspend fun updateDiagnosticLog(enabled: Boolean) {
+        repository.updateDiagnosticLogEnabled(enabled)
+    }
 }

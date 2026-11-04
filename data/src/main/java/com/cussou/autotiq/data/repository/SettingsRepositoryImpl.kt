@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.cussou.autotiq.data.local.DIAGNOSTIC_LOG_ENABLED_KEY
 import com.cussou.autotiq.data.local.settingsDataStore
 import com.cussou.autotiq.domain.model.AppSettings
 import com.cussou.autotiq.domain.model.MapLayerType
@@ -60,7 +61,8 @@ class SettingsRepositoryImpl @Inject constructor(
                 activeWeekdays = activeWeekdays,
                 vibrationCount = preferences[PreferencesKeys.VIBRATION_COUNT] ?: 3,
                 themeMode = themeMode,
-                testModeEnabled = preferences[PreferencesKeys.TEST_MODE_ENABLED] ?: false
+                testModeEnabled = preferences[PreferencesKeys.TEST_MODE_ENABLED] ?: false,
+                diagnosticLogEnabled = preferences[DIAGNOSTIC_LOG_ENABLED_KEY] ?: false,
             )
         }
     }
@@ -110,6 +112,12 @@ class SettingsRepositoryImpl @Inject constructor(
     override suspend fun updateTestModeEnabled(enabled: Boolean) {
         context.settingsDataStore.edit { preferences ->
             preferences[PreferencesKeys.TEST_MODE_ENABLED] = enabled
+        }
+    }
+
+    override suspend fun updateDiagnosticLogEnabled(enabled: Boolean) {
+        context.settingsDataStore.edit { preferences ->
+            preferences[DIAGNOSTIC_LOG_ENABLED_KEY] = enabled
         }
     }
 }

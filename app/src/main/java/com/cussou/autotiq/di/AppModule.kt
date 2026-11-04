@@ -1,10 +1,9 @@
 package com.cussou.autotiq.di
 
 import android.content.Context
-import com.cussou.autotiq.data.local.dao.EventLogDao
 import com.cussou.autotiq.data.local.dao.MapPointDao
 import com.cussou.autotiq.data.local.dao.ProximityStateDao
-import com.cussou.autotiq.data.repository.EventLogRepositoryImpl
+import com.cussou.autotiq.data.repository.eventLog
 import com.cussou.autotiq.data.repository.MapPointRepositoryImpl
 import com.cussou.autotiq.data.repository.ProximityRepositoryImpl
 import com.cussou.autotiq.data.repository.SettingsRepositoryImpl
@@ -46,8 +45,9 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideEventLogRepository(dao: EventLogDao): EventLogRepository {
-        return EventLogRepositoryImpl(dao)
+    fun provideEventLogRepository(@ApplicationContext context: Context): EventLogRepository {
+        // Same construction as the receivers, so the on/off switch is read the same way everywhere
+        return context.eventLog()
     }
 
     @Provides

@@ -15,7 +15,7 @@ import com.cussou.autotiq.data.local.entity.ProximityStateEntity
 
 @Database(
     entities = [MapPointEntity::class, ProximityStateEntity::class, EventLogEntity::class],
-    version = 4,
+    version = 5,
     exportSchema = false
 )
 abstract class AutoTiqDatabase : RoomDatabase() {
@@ -39,7 +39,7 @@ abstract class AutoTiqDatabase : RoomDatabase() {
                     AutoTiqDatabase::class.java,
                     "autotiq_database"
                 )
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
                     .build()
                     .also { INSTANCE = it }
             }
@@ -99,5 +99,14 @@ val MIGRATION_3_4 = object : Migration(3, 4) {
                 message TEXT NOT NULL
             )
         """.trimIndent())
+    }
+}
+
+val MIGRATION_4_5 = object : Migration(4, 5) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        // The journal became opt-in (off by default): drop what earlier versions recorded unasked
+        db.execSQL("DELETE FROM event_log")
+        // Entries are now pruned by age
+        db.execSQL("CREATE INDEX IF NOT EXISTS index_event_log_timestamp ON event_log (timestamp)")
     }
 }

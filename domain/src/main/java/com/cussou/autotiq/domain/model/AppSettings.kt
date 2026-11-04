@@ -8,7 +8,8 @@ data class AppSettings(
     val activeWeekdays: Set<Int> = setOf(1, 2, 3, 4, 5, 6, 7), // 1=Monday, 7=Sunday (all days by default)
     val vibrationCount: Int = 3, // Number of vibrations when entering a zone (default: 3)
     val themeMode: ThemeMode = ThemeMode.SYSTEM, // Theme preference (default: follow system)
-    val testModeEnabled: Boolean = false // Test mode: always trigger notifications even if already inside zone
+    val testModeEnabled: Boolean = false, // Test mode: always trigger notifications even if already inside zone
+    val diagnosticLogEnabled: Boolean = false, // Diagnostic journal: nothing is recorded unless the user turns it on
 )
 
 enum class MapLayerType {

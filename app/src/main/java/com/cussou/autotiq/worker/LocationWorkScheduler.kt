@@ -9,6 +9,7 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.OutOfQuotaPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
+import androidx.work.workDataOf
 import java.util.concurrent.TimeUnit
 
 class LocationWorkScheduler(private val context: Context) {
@@ -26,9 +27,12 @@ class LocationWorkScheduler(private val context: Context) {
             // Note: We cannot use setExpedited() with setInitialDelay() together
             // For subsequent runs (with delay), we use regular work requests
             // For the initial run (no delay), we can use expedited if desired
+            val scheduledAt = System.currentTimeMillis() + intervalSeconds * 1000L
             val workRequest = OneTimeWorkRequestBuilder<LocationCheckWorker>()
                 .setConstraints(constraints)
                 .setInitialDelay(intervalSeconds.toLong(), TimeUnit.SECONDS)
+                // Lets the journal show how late Android actually started the run
+                .setInputData(workDataOf(LocationCheckWorker.KEY_SCHEDULED_AT to scheduledAt))
                 .build()
 
             WorkManager.getInstance(context).enqueueUniqueWork(

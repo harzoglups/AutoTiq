@@ -10,6 +10,15 @@ enum class EventType {
     GEOFENCES_REGISTERED,
     BOOT,
     ERROR,
+
+    /** A zone's inside/outside state was changed by the polling worker. */
+    STATE_CHANGED,
+
+    /** Device conditions that affect detection (Play services version, power saver, standby bucket...). */
+    SYSTEM,
+
+    /** The app process started, with the reason the previous one ended. */
+    PROCESS_START,
 }
 
 data class EventLogEntry(

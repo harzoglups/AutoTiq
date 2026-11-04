@@ -104,7 +104,6 @@
     <string name="battery_optimization_dialog_message">AutoTiq vyžaduje neomezený přístup k baterii pro spolehlivou detekci zón na pozadí. Toto mírně zvýší spotřebu baterie, ale zajistí funkčnost automatické detekce.\n\nNa další obrazovce vyberte \"Neoptimalizovat\" nebo \"Bez omezení\".</string>
     <string name="battery_optimization_open_settings">Otevřít nastavení</string>
     <string name="battery_optimization_later">Později</string>
-    <string name="testing">Testování</string>
     <string name="test_mode">Testovací režim</string>
     <string name="test_mode_desc">Vždy spustit oznámení v zóně (ignorovat předchozí stav)</string>
     <string name="backup_restore">Zálohování &amp; Obnovení</string>
@@ -151,9 +150,31 @@
     <string name="onboarding_complete_description">Nyní můžete přidat své dopravní zóny na mapu a povolit sledování na pozadí v nastavení.</string>
     <string name="start_using_app">Začít používat AutoTiq</string>
     <string name="event_log">Protokol událostí</string>
-    <string name="event_log_description">Nedávné události na pozadí (vstupy a výstupy ze zón, upozornění, běhy workeru). Pomáhá zjistit, proč upozornění nepřišlo.</string>
     <string name="event_log_open">Otevřít protokol událostí</string>
     <string name="event_log_share">Sdílet protokol událostí</string>
     <string name="event_log_clear">Vymazat protokol událostí</string>
     <string name="event_log_empty">Zatím nebyly zaznamenány žádné události.</string>
+
+    <!-- Diagnostic log -->
+    <string name="advanced_options">Pokročilé možnosti</string>
+    <string name="diagnostic_log">Diagnostický záznam</string>
+    <string name="diagnostic_log_desc">Podrobně zaznamenává, co dělá detekce na pozadí, aby šlo zjistit, proč upozornění nepřišlo nebo se opakovalo. Ve výchozím stavu vypnuto.</string>
+    <string name="diagnostic_log_enable_title">Zapnout diagnostický záznam?</string>
+    <string name="diagnostic_log_enable_message">Dokud je zapnutý, AutoTiq ukládá do tohoto telefonu:\n• vstupy do zón a výstupy z nich, upozornění a důvod přeskočeného upozornění\n• každou kontrolu polohy: polohu GPS, přesnost a vzdálenost od vašich zón\n• stav zařízení: baterii, spořič energie, verzi služeb Play, oprávnění\n\nVše zůstává v tomto telefonu a po 7 dnech se smaže. Nic se nikam neodesílá, pokud záznam sami nesdílíte. Vypnutím se záznam smaže.</string>
+    <string name="diagnostic_log_enable_confirm">Zapnout</string>
+    <string name="diagnostic_log_disable_title">Vypnout a smazat záznam?</string>
+    <string name="diagnostic_log_disable_message">Zaznamenávání se zastaví a všechny položky se z tohoto telefonu smažou.</string>
+    <string name="diagnostic_log_disable_confirm">Vypnout a smazat</string>
+    <string name="event_log_description">Události na pozadí za posledních 7 dní: vstupy do zón a výstupy z nich, upozornění, kontroly polohy a stav zařízení.</string>
+    <string name="event_log_send_developer">Odeslat vývojáři</string>
+    <string name="event_log_email_subject">AutoTiq %1$s – diagnostický záznam</string>
+    <string name="event_log_email_body">Dobrý den,\n\nCo se stalo (zóna, datum a čas, co jste očekávali):\n\n</string>
+    <string name="event_log_no_email_app">Nebyla nalezena žádná e-mailová aplikace. Použijte tlačítko Sdílet.</string>
+    <string name="event_log_export_failed">Soubor záznamu se nepodařilo vytvořit.</string>
+    <string name="event_log_filter_all">Vše</string>
+    <string name="event_log_filter_alerts">Upozornění</string>
+    <string name="event_log_filter_zones">Zóny</string>
+    <string name="event_log_filter_worker">Kontroly</string>
+    <string name="event_log_filter_system">Systém</string>
+    <string name="event_log_filter_errors">Chyby</string>
 </resources>

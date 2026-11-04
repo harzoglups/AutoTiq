@@ -11,6 +11,7 @@ import androidx.work.WorkManager
 import com.cussou.autotiq.data.local.AutoTiqDatabase
 import com.cussou.autotiq.data.local.settingsDataStore
 import com.cussou.autotiq.data.repository.eventLog
+import com.cussou.autotiq.diagnostics.Diagnostics
 import com.cussou.autotiq.domain.model.EventType
 import com.cussou.autotiq.geofence.GeofenceManager
 import com.cussou.autotiq.worker.LocationCheckWorker
@@ -37,6 +38,7 @@ class BootReceiver : BroadcastReceiver() {
             scope.launch {
                 try {
                     val eventLog = context.eventLog()
+                    Diagnostics.recordSystemStateIfChanged(context, eventLog)
                     // Check if the datastore file exists to avoid creating a new instance
                     val datastoreFile = File(context.filesDir, "datastore/settings.preferences_pb")
                     

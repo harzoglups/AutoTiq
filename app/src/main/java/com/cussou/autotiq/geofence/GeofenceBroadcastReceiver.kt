@@ -3,14 +3,17 @@ package com.cussou.autotiq.geofence
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.location.Location
 import android.util.Log
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.cussou.autotiq.data.local.AutoTiqDatabase
+import com.cussou.autotiq.data.local.entity.MapPointEntity
 import com.cussou.autotiq.data.local.entity.ProximityStateEntity
 import com.cussou.autotiq.data.local.settingsDataStore
 import com.cussou.autotiq.data.repository.eventLog
+import com.cussou.autotiq.diagnostics.Diagnostics
 import com.cussou.autotiq.domain.model.EventType
 import com.google.android.gms.location.Geofence
 import com.google.android.gms.location.GeofenceStatusCodes
@@ -81,15 +84,19 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
         val transitionName = if (transitionType == Geofence.GEOFENCE_TRANSITION_ENTER) "ENTER" else "EXIT"
         Log.d(TAG, "$transitionName transition for ${triggeringGeofences.size} geofence(s)")
 
+        // Location that made Play services fire the transition: its age shows how late the event arrived
+        val triggeringLocation = geofencingEvent.triggeringLocation
+
         // Process asynchronously to not block the main thread
         val pendingResult = goAsync()
         
         scope.launch {
             try {
+                Diagnostics.recordSystemStateIfChanged(context, context.eventLog())
                 if (transitionType == Geofence.GEOFENCE_TRANSITION_EXIT) {
-                    processGeofenceExit(context, triggeringGeofences)
+                    processGeofenceExit(context, triggeringGeofences, triggeringLocation)
                 } else {
-                    processGeofenceTransition(context, triggeringGeofences)
+                    processGeofenceTransition(context, triggeringGeofences, triggeringLocation)
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "Error processing geofence transition", e)
@@ -114,7 +121,11 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
     /**
      * Marks every exited zone as "outside" so the next ENTER can trigger an alert again.
      */
-    private suspend fun processGeofenceExit(context: Context, geofences: List<Geofence>) {
+    private suspend fun processGeofenceExit(
+        context: Context,
+        geofences: List<Geofence>,
+        triggeringLocation: Location?,
+    ) {
         val database = AutoTiqDatabase.getInstance(context)
         val proximityDao = database.proximityStateDao()
         val mapPointDao = database.mapPointDao()
@@ -135,16 +146,22 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
                     lastChecked = System.currentTimeMillis()
                 )
             )
-            val pointName = mapPointDao.getPointById(pointId)?.name ?: "id=$pointId"
+            val point = mapPointDao.getPointById(pointId)
+            val pointName = point?.name ?: "id=$pointId"
             Log.d(TAG, "Point id=$pointId exited, proximity state reset to outside")
             eventLog.log(
                 EventType.GEOFENCE_EXIT,
-                "EXIT '$pointName': state reset to outside (was inside=${previousState?.isInside})"
+                "EXIT '$pointName': state reset to outside (was inside=${previousState?.isInside})" +
+                    describeTrigger(triggeringLocation, point)
             )
         }
     }
 
-    private suspend fun processGeofenceTransition(context: Context, geofences: List<Geofence>) {
+    private suspend fun processGeofenceTransition(
+        context: Context,
+        geofences: List<Geofence>,
+        triggeringLocation: Location?,
+    ) {
         val eventLog = context.eventLog()
 
         // Read settings directly from DataStore file to avoid dependency injection complexity
@@ -207,7 +224,8 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
                     EventType.GEOFENCE_ENTER,
                     "ENTER '${pointEntity.name}': outside its time window " +
                         "(${formatTime(pointEntity.startHour, pointEntity.startMinute)}-" +
-                        "${formatTime(pointEntity.endHour, pointEntity.endMinute)}), no alert"
+                        "${formatTime(pointEntity.endHour, pointEntity.endMinute)}), no alert" +
+                        describeTrigger(triggeringLocation, pointEntity)
                 )
                 continue
             }
@@ -218,17 +236,26 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
 
             if (settings.testModeEnabled) {
                 Log.d(TAG, "TEST MODE: Triggering for '${pointEntity.name}' regardless of previous state")
-                eventLog.log(EventType.GEOFENCE_ENTER, "ENTER '${pointEntity.name}': test mode, alerting")
+                eventLog.log(
+                    EventType.GEOFENCE_ENTER,
+                    "ENTER '${pointEntity.name}': test mode, alerting" +
+                        describeTrigger(triggeringLocation, pointEntity)
+                )
                 shouldTrigger = true
             } else if (!wasInside) {
                 Log.d(TAG, "Point '${pointEntity.name}' transition: outside → inside, will trigger")
-                eventLog.log(EventType.GEOFENCE_ENTER, "ENTER '${pointEntity.name}': outside -> inside, alerting")
+                eventLog.log(
+                    EventType.GEOFENCE_ENTER,
+                    "ENTER '${pointEntity.name}': outside -> inside, alerting" +
+                        describeTrigger(triggeringLocation, pointEntity)
+                )
                 shouldTrigger = true
             } else {
                 Log.d(TAG, "Point '${pointEntity.name}' was already inside, skipping (wasInside=$wasInside)")
                 eventLog.log(
                     EventType.ALERT_SKIPPED,
-                    "ENTER '${pointEntity.name}': state was still 'inside' (no EXIT seen since last alert), no alert"
+                    "ENTER '${pointEntity.name}': state was still 'inside' (no EXIT seen since last alert), no alert" +
+                        describeTrigger(triggeringLocation, pointEntity)
                 )
             }
 
@@ -249,6 +276,19 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
         } else {
             Log.d(TAG, "No alert triggered (all points filtered by time window or state)")
         }
+    }
+
+    /**
+     * " [fix 43.52511,1.40287 ±12 m, 35 s old, 87 m from center]": accuracy and distance explain
+     * edge flapping, the age of the fix shows how long Play services took to deliver the event.
+     */
+    private fun describeTrigger(location: Location?, point: MapPointEntity?): String {
+        if (location == null) return ""
+        val distance = point?.let {
+            val meters = Diagnostics.distanceMeters(location.latitude, location.longitude, it.latitude, it.longitude)
+            ", $meters m from center"
+        } ?: ""
+        return " [fix ${Diagnostics.describeLocation(location)}$distance]"
     }
 
     private fun formatTime(hour: Int, minute: Int): String {

@@ -107,7 +107,6 @@
     <string name="battery_optimization_dialog_message">AutoTiq needs unrestricted battery access to reliably detect zones in background. This slightly increases battery usage but ensures automatic detection works.\n\nOn the next screen, select \"Don\'t optimize\" or \"Unrestricted\".</string>
     <string name="battery_optimization_open_settings">Open Settings</string>
     <string name="battery_optimization_later">Later</string>
-    <string name="testing">Testing</string>
     <string name="test_mode">Test Mode</string>
     <string name="test_mode_desc">Always trigger notifications when inside a zone (ignore previous state)</string>
     <string name="backup_restore">Backup &amp; Restore</string>
@@ -154,9 +153,31 @@
     <string name="onboarding_complete_description">You can now add your transit zones on the map and enable background tracking in the settings.</string>
     <string name="start_using_app">Start Using AutoTiq</string>
     <string name="event_log">Event log</string>
-    <string name="event_log_description">Recent background events (zone entries and exits, alerts, worker runs). Useful to understand why an alert was missed.</string>
     <string name="event_log_open">Open event log</string>
     <string name="event_log_share">Share event log</string>
     <string name="event_log_clear">Clear event log</string>
     <string name="event_log_empty">No events recorded yet.</string>
+
+    <!-- Diagnostic log -->
+    <string name="advanced_options">Advanced options</string>
+    <string name="diagnostic_log">Diagnostic log</string>
+    <string name="diagnostic_log_desc">Records in detail what background detection does, to troubleshoot a missed or repeated alert. Off by default.</string>
+    <string name="diagnostic_log_enable_title">Enable the diagnostic log?</string>
+    <string name="diagnostic_log_enable_message">While it is on, AutoTiq records on this phone:\n• zone entries and exits, alerts and why an alert was skipped\n• each location check: GPS position, accuracy and distance to your zones\n• device conditions: battery, power saver, Play services version, permissions\n\nEverything stays on this phone and is deleted after 7 days. Nothing is sent anywhere unless you share the log yourself. Turning the log off deletes it.</string>
+    <string name="diagnostic_log_enable_confirm">Enable</string>
+    <string name="diagnostic_log_disable_title">Disable and delete the log?</string>
+    <string name="diagnostic_log_disable_message">Recording stops and every entry is deleted from this phone.</string>
+    <string name="diagnostic_log_disable_confirm">Disable and delete</string>
+    <string name="event_log_description">Background events from the last 7 days: zone entries and exits, alerts, location checks and device conditions.</string>
+    <string name="event_log_send_developer">Send to developer</string>
+    <string name="event_log_email_subject">AutoTiq %1$s – diagnostic log</string>
+    <string name="event_log_email_body">Hello,\n\nWhat happened (zone, date and time, what you expected):\n\n</string>
+    <string name="event_log_no_email_app">No email app found. Use the share button instead.</string>
+    <string name="event_log_export_failed">Could not create the log file.</string>
+    <string name="event_log_filter_all">All</string>
+    <string name="event_log_filter_alerts">Alerts</string>
+    <string name="event_log_filter_zones">Zones</string>
+    <string name="event_log_filter_worker">Checks</string>
+    <string name="event_log_filter_system">System</string>
+    <string name="event_log_filter_errors">Errors</string>
 </resources>

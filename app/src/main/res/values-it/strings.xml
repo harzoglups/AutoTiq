@@ -104,7 +104,6 @@
     <string name="battery_optimization_dialog_message">AutoTiq richiede accesso illimitato alla batteria per rilevare le zone in background in modo affidabile. Ciò aumenta leggermente il consumo della batteria ma garantisce il funzionamento del rilevamento automatico.\n\nNella schermata successiva, seleziona \"Non ottimizzare\" o \"Senza restrizioni\".</string>
     <string name="battery_optimization_open_settings">Apri impostazioni</string>
     <string name="battery_optimization_later">Più tardi</string>
-    <string name="testing">Test</string>
     <string name="test_mode">Modalità Test</string>
     <string name="test_mode_desc">Attiva sempre le notifiche in una zona (ignora lo stato precedente)</string>
     <string name="backup_restore">Backup e ripristino</string>
@@ -151,9 +150,31 @@
     <string name="onboarding_complete_description">Ora puoi aggiungere le tue zone di transito sulla mappa e abilitare il tracciamento in background nelle impostazioni.</string>
     <string name="start_using_app">Inizia a usare AutoTiq</string>
     <string name="event_log">Registro eventi</string>
-    <string name="event_log_description">Eventi recenti in background (ingressi e uscite dalle zone, avvisi, esecuzioni del worker). Utile per capire perché un avviso è mancato.</string>
     <string name="event_log_open">Apri il registro eventi</string>
     <string name="event_log_share">Condividi il registro eventi</string>
     <string name="event_log_clear">Cancella il registro eventi</string>
     <string name="event_log_empty">Nessun evento registrato finora.</string>
+
+    <!-- Diagnostic log -->
+    <string name="advanced_options">Opzioni avanzate</string>
+    <string name="diagnostic_log">Registro diagnostico</string>
+    <string name="diagnostic_log_desc">Registra in dettaglio cosa fa il rilevamento in background, per capire un avviso mancato o ripetuto. Disattivato per impostazione predefinita.</string>
+    <string name="diagnostic_log_enable_title">Attivare il registro diagnostico?</string>
+    <string name="diagnostic_log_enable_message">Finché è attivo, AutoTiq registra su questo telefono:\n• ingressi e uscite dalle zone, avvisi e il motivo di un avviso saltato\n• ogni controllo della posizione: posizione GPS, precisione e distanza dalle tue zone\n• stato del dispositivo: batteria, risparmio energetico, versione di Play Services, autorizzazioni\n\nTutto resta su questo telefono e viene eliminato dopo 7 giorni. Nulla viene inviato, a meno che tu non condivida il registro. Disattivare il registro lo elimina.</string>
+    <string name="diagnostic_log_enable_confirm">Attiva</string>
+    <string name="diagnostic_log_disable_title">Disattivare ed eliminare il registro?</string>
+    <string name="diagnostic_log_disable_message">La registrazione si ferma e tutte le voci vengono eliminate da questo telefono.</string>
+    <string name="diagnostic_log_disable_confirm">Disattiva ed elimina</string>
+    <string name="event_log_description">Eventi in background degli ultimi 7 giorni: ingressi e uscite dalle zone, avvisi, controlli della posizione e stato del dispositivo.</string>
+    <string name="event_log_send_developer">Invia allo sviluppatore</string>
+    <string name="event_log_email_subject">AutoTiq %1$s – registro diagnostico</string>
+    <string name="event_log_email_body">Ciao,\n\nCosa è successo (zona, data e ora, cosa ti aspettavi):\n\n</string>
+    <string name="event_log_no_email_app">Nessuna app email trovata. Usa il pulsante di condivisione.</string>
+    <string name="event_log_export_failed">Impossibile creare il file del registro.</string>
+    <string name="event_log_filter_all">Tutti</string>
+    <string name="event_log_filter_alerts">Avvisi</string>
+    <string name="event_log_filter_zones">Zone</string>
+    <string name="event_log_filter_worker">Controlli</string>
+    <string name="event_log_filter_system">Sistema</string>
+    <string name="event_log_filter_errors">Errori</string>
 </resources>

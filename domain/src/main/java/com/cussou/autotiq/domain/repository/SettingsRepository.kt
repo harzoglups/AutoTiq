@@ -15,4 +15,5 @@ interface SettingsRepository {
     suspend fun updateVibrationCount(count: Int)
     suspend fun updateThemeMode(themeMode: ThemeMode)
     suspend fun updateTestModeEnabled(enabled: Boolean)
+    suspend fun updateDiagnosticLogEnabled(enabled: Boolean)
 }

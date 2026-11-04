@@ -104,7 +104,6 @@
     <string name="battery_optimization_dialog_message">AutoTiq trenger ubegrenset batteritilgang for å pålitelig detektere soner i bakgrunnen. Dette øker batteriforbruket litt, men sikrer at automatisk deteksjon fungerer.\n\nPå neste skjerm, velg \"Ikke optimaliser\" eller \"Ubegrenset\".</string>
     <string name="battery_optimization_open_settings">Åpne innstillinger</string>
     <string name="battery_optimization_later">Senere</string>
-    <string name="testing">Testing</string>
     <string name="test_mode">Testmodus</string>
     <string name="test_mode_desc">Utløs alltid varsler i en sone (ignorer forrige tilstand)</string>
     <string name="backup_restore">Sikkerhetskopi og gjenoppretting</string>
@@ -151,9 +150,31 @@
     <string name="onboarding_complete_description">Du kan nå legge til dine kollektivtransportsoner på kartet og aktivere bakgrunnssporing i innstillingene.</string>
     <string name="start_using_app">Begynn å bruke AutoTiq</string>
     <string name="event_log">Hendelseslogg</string>
-    <string name="event_log_description">Nylige bakgrunnshendelser (inn- og utganger fra soner, varsler, worker-kjøringer). Nyttig for å forstå hvorfor et varsel uteble.</string>
     <string name="event_log_open">Åpne hendelsesloggen</string>
     <string name="event_log_share">Del hendelsesloggen</string>
     <string name="event_log_clear">Tøm hendelsesloggen</string>
     <string name="event_log_empty">Ingen hendelser registrert ennå.</string>
+
+    <!-- Diagnostic log -->
+    <string name="advanced_options">Avanserte innstillinger</string>
+    <string name="diagnostic_log">Diagnoselogg</string>
+    <string name="diagnostic_log_desc">Registrerer i detalj hva bakgrunnsdeteksjonen gjør, for å feilsøke et manglende eller gjentatt varsel. Av som standard.</string>
+    <string name="diagnostic_log_enable_title">Slå på diagnoseloggen?</string>
+    <string name="diagnostic_log_enable_message">Mens den er på, lagrer AutoTiq på denne telefonen:\n• inn- og utganger fra soner, varsler og hvorfor et varsel ble hoppet over\n• hver posisjonssjekk: GPS-posisjon, nøyaktighet og avstand til sonene dine\n• enhetens tilstand: batteri, strømsparing, versjon av Play-tjenester, tillatelser\n\nAlt blir på denne telefonen og slettes etter 7 dager. Ingenting sendes, med mindre du deler loggen selv. Når loggen slås av, slettes den.</string>
+    <string name="diagnostic_log_enable_confirm">Slå på</string>
+    <string name="diagnostic_log_disable_title">Slå av og slette loggen?</string>
+    <string name="diagnostic_log_disable_message">Registreringen stopper og alle oppføringer slettes fra denne telefonen.</string>
+    <string name="diagnostic_log_disable_confirm">Slå av og slett</string>
+    <string name="event_log_description">Bakgrunnshendelser fra de siste 7 dagene: inn- og utganger fra soner, varsler, posisjonssjekker og enhetens tilstand.</string>
+    <string name="event_log_send_developer">Send til utvikleren</string>
+    <string name="event_log_email_subject">AutoTiq %1$s – diagnoselogg</string>
+    <string name="event_log_email_body">Hei,\n\nHva skjedde (sone, dato og klokkeslett, hva du forventet):\n\n</string>
+    <string name="event_log_no_email_app">Fant ingen e-postapp. Bruk deleknappen i stedet.</string>
+    <string name="event_log_export_failed">Kunne ikke lage loggfilen.</string>
+    <string name="event_log_filter_all">Alle</string>
+    <string name="event_log_filter_alerts">Varsler</string>
+    <string name="event_log_filter_zones">Soner</string>
+    <string name="event_log_filter_worker">Sjekker</string>
+    <string name="event_log_filter_system">System</string>
+    <string name="event_log_filter_errors">Feil</string>
 </resources>

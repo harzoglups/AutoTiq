@@ -104,7 +104,6 @@
     <string name="battery_optimization_dialog_message">AutoTiq precisa de acesso ilimitado à bateria para detectar zonas em segundo plano de forma confiável. Isso aumenta ligeiramente o consumo da bateria, mas garante que a detecção automática funcione.\n\nNa próxima tela, selecione \"Não otimizar\" ou \"Sem restrições\".</string>
     <string name="battery_optimization_open_settings">Abrir configurações</string>
     <string name="battery_optimization_later">Mais tarde</string>
-    <string name="testing">Testes</string>
     <string name="test_mode">Modo de Teste</string>
     <string name="test_mode_desc">Sempre ativar notificações em uma zona (ignorar estado anterior)</string>
     <string name="backup_restore">Backup e restauração</string>
@@ -151,9 +150,31 @@
     <string name="onboarding_complete_description">Agora você pode adicionar suas zonas de trânsito no mapa e ativar o rastreamento em segundo plano nas configurações.</string>
     <string name="start_using_app">Começar a usar o AutoTiq</string>
     <string name="event_log">Registo de eventos</string>
-    <string name="event_log_description">Eventos recentes em segundo plano (entradas e saídas de zona, alertas, execuções do worker). Útil para perceber porque falhou um alerta.</string>
     <string name="event_log_open">Abrir o registo de eventos</string>
     <string name="event_log_share">Partilhar o registo de eventos</string>
     <string name="event_log_clear">Limpar o registo de eventos</string>
     <string name="event_log_empty">Ainda não há eventos registados.</string>
+
+    <!-- Diagnostic log -->
+    <string name="advanced_options">Opções avançadas</string>
+    <string name="diagnostic_log">Registo de diagnóstico</string>
+    <string name="diagnostic_log_desc">Regista em detalhe o que a deteção em segundo plano faz, para analisar um alerta em falta ou repetido. Desativado por predefinição.</string>
+    <string name="diagnostic_log_enable_title">Ativar o registo de diagnóstico?</string>
+    <string name="diagnostic_log_enable_message">Enquanto estiver ativo, o AutoTiq guarda neste telemóvel:\n• entradas e saídas de zona, alertas e o motivo de um alerta ignorado\n• cada verificação de localização: posição GPS, precisão e distância às suas zonas\n• estado do dispositivo: bateria, poupança de energia, versão dos serviços Play, permissões\n\nTudo fica neste telemóvel e é apagado ao fim de 7 dias. Nada é enviado, a não ser que partilhe o registo. Desativar o registo apaga-o.</string>
+    <string name="diagnostic_log_enable_confirm">Ativar</string>
+    <string name="diagnostic_log_disable_title">Desativar e apagar o registo?</string>
+    <string name="diagnostic_log_disable_message">A gravação para e todas as entradas são apagadas deste telemóvel.</string>
+    <string name="diagnostic_log_disable_confirm">Desativar e apagar</string>
+    <string name="event_log_description">Eventos em segundo plano dos últimos 7 dias: entradas e saídas de zona, alertas, verificações de localização e estado do dispositivo.</string>
+    <string name="event_log_send_developer">Enviar ao programador</string>
+    <string name="event_log_email_subject">AutoTiq %1$s – registo de diagnóstico</string>
+    <string name="event_log_email_body">Olá,\n\nO que aconteceu (zona, data e hora, o que esperava):\n\n</string>
+    <string name="event_log_no_email_app">Nenhuma app de email encontrada. Use o botão de partilha.</string>
+    <string name="event_log_export_failed">Não foi possível criar o ficheiro do registo.</string>
+    <string name="event_log_filter_all">Tudo</string>
+    <string name="event_log_filter_alerts">Alertas</string>
+    <string name="event_log_filter_zones">Zonas</string>
+    <string name="event_log_filter_worker">Verificações</string>
+    <string name="event_log_filter_system">Sistema</string>
+    <string name="event_log_filter_errors">Erros</string>
 </resources>

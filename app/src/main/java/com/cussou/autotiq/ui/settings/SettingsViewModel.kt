@@ -10,6 +10,7 @@ import android.util.Log
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.cussou.autotiq.diagnostics.Diagnostics
 import com.cussou.autotiq.domain.model.AppSettings
 import com.cussou.autotiq.domain.model.EventType
 import com.cussou.autotiq.domain.repository.EventLogRepository
@@ -258,6 +259,22 @@ class SettingsViewModel @Inject constructor(
     fun updateTestMode(enabled: Boolean) {
         viewModelScope.launch {
             updateSettingsUseCase.updateTestMode(enabled)
+        }
+    }
+
+    /**
+     * Turns the diagnostic journal on or off. Turning it off also deletes every entry: the journal
+     * holds locations and is only meant to be kept while troubleshooting.
+     */
+    fun updateDiagnosticLog(enabled: Boolean) {
+        viewModelScope.launch {
+            updateSettingsUseCase.updateDiagnosticLog(enabled)
+            if (enabled) {
+                // First entry: the device conditions the journal starts from
+                Diagnostics.recordSystemStateIfChanged(application, eventLog)
+            } else {
+                eventLog.clear()
+            }
         }
     }
     

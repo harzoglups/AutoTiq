@@ -3,7 +3,13 @@ package com.cussou.autotiq
 import android.app.Application
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
+import com.cussou.autotiq.data.repository.eventLog
+import com.cussou.autotiq.diagnostics.Diagnostics
 import dagger.hilt.android.HiltAndroidApp
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltAndroidApp
@@ -19,6 +25,11 @@ class AutoTiqApplication : Application(), Configuration.Provider {
     
     override fun onCreate() {
         super.onCreate()
+
+        // Diagnostic journal (no-op unless enabled): record why the previous process ended
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            Diagnostics.recordProcessStart(this@AutoTiqApplication, eventLog())
+        }
         
         // Configure OSMDroid to limit memory usage
         val osmConfig = org.osmdroid.config.Configuration.getInstance()

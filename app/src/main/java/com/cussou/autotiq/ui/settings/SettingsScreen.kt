@@ -78,6 +78,8 @@ fun SettingsScreen(
     
     var showBackgroundLocationDialog by remember { mutableStateOf(false) }
     var showBatteryOptimizationDialog by remember { mutableStateOf(false) }
+    var showEnableDiagnosticLogDialog by remember { mutableStateOf(false) }
+    var showDisableDiagnosticLogDialog by remember { mutableStateOf(false) }
     
     // Refresh battery optimization status when screen resumes
     androidx.compose.runtime.DisposableEffect(lifecycleOwner) {
@@ -784,7 +786,7 @@ fun SettingsScreen(
             Spacer(modifier = Modifier.height(16.dp))
             
             Text(
-                text = stringResource(R.string.testing),
+                text = stringResource(R.string.advanced_options),
                 style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.padding(bottom = 16.dp)
             )
@@ -809,6 +811,48 @@ fun SettingsScreen(
                         checked = settings.testModeEnabled,
                         onCheckedChange = { viewModel.updateTestMode(it) }
                     )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            SettingCard {
+                Column {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.diagnostic_log),
+                                style = MaterialTheme.typography.titleMedium
+                            )
+                            Text(
+                                text = stringResource(R.string.diagnostic_log_desc),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Switch(
+                            checked = settings.diagnosticLogEnabled,
+                            onCheckedChange = { enabled ->
+                                // Both directions go through a dialog: explain what is recorded / confirm deletion
+                                if (enabled) {
+                                    showEnableDiagnosticLogDialog = true
+                                } else {
+                                    showDisableDiagnosticLogDialog = true
+                                }
+                            }
+                        )
+                    }
+                    if (settings.diagnosticLogEnabled) {
+                        OutlinedButton(
+                            onClick = onNavigateToEventLog,
+                            modifier = Modifier.padding(top = 8.dp)
+                        ) {
+                            Text(stringResource(R.string.event_log_open))
+                        }
+                    }
                 }
             }
 
@@ -857,27 +901,6 @@ fun SettingsScreen(
             SettingCard {
                 Column {
                     Text(
-                        text = stringResource(R.string.event_log),
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.padding(bottom = 8.dp)
-                    )
-                    Text(
-                        text = stringResource(R.string.event_log_description),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(bottom = 8.dp)
-                    )
-                    OutlinedButton(onClick = onNavigateToEventLog) {
-                        Text(stringResource(R.string.event_log_open))
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            SettingCard {
-                Column {
-                    Text(
                         text = stringResource(R.string.map_data),
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.padding(bottom = 8.dp)
@@ -896,6 +919,48 @@ fun SettingsScreen(
         }
     }
     
+    if (showEnableDiagnosticLogDialog) {
+        AlertDialog(
+            onDismissRequest = { showEnableDiagnosticLogDialog = false },
+            title = { Text(stringResource(R.string.diagnostic_log_enable_title)) },
+            text = { Text(stringResource(R.string.diagnostic_log_enable_message)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    showEnableDiagnosticLogDialog = false
+                    viewModel.updateDiagnosticLog(true)
+                }) {
+                    Text(stringResource(R.string.diagnostic_log_enable_confirm))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showEnableDiagnosticLogDialog = false }) {
+                    Text(stringResource(R.string.cancel))
+                }
+            }
+        )
+    }
+
+    if (showDisableDiagnosticLogDialog) {
+        AlertDialog(
+            onDismissRequest = { showDisableDiagnosticLogDialog = false },
+            title = { Text(stringResource(R.string.diagnostic_log_disable_title)) },
+            text = { Text(stringResource(R.string.diagnostic_log_disable_message)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    showDisableDiagnosticLogDialog = false
+                    viewModel.updateDiagnosticLog(false)
+                }) {
+                    Text(stringResource(R.string.diagnostic_log_disable_confirm))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDisableDiagnosticLogDialog = false }) {
+                    Text(stringResource(R.string.cancel))
+                }
+            }
+        )
+    }
+
     // Handle import/export events
     importExportEvent?.let { event ->
         when (event) {

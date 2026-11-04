@@ -12,7 +12,7 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 ~/Library/Android/sdk/platform-tools/adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 # Launch the app
-~/Library/Android/sdk/platform-tools/adb shell am start -n com.autotiq/.MainActivity
+~/Library/Android/sdk/platform-tools/adb shell am start -n com.cussou.autotiq.debug/com.cussou.autotiq.MainActivity
 ```
 
 ### Debugging
@@ -39,10 +39,10 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 ~/Library/Android/sdk/platform-tools/adb shell settings get secure location_providers_allowed
 
 # Check app permissions
-~/Library/Android/sdk/platform-tools/adb shell dumpsys package com.autotiq | grep -A 5 "granted=true"
+~/Library/Android/sdk/platform-tools/adb shell dumpsys package com.cussou.autotiq.debug | grep -A 5 "granted=true"
 
 # Check WorkManager diagnostics
-~/Library/Android/sdk/platform-tools/adb shell am broadcast -a "androidx.work.diagnostics.REQUEST_DIAGNOSTICS" -p com.autotiq
+~/Library/Android/sdk/platform-tools/adb shell am broadcast -a "androidx.work.diagnostics.REQUEST_DIAGNOSTICS" -p com.cussou.autotiq.debug
 ```
 
 ## Important Technical Decisions
@@ -127,12 +127,21 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 - **Settings access**: receivers use the shared `Context.settingsDataStore` (data module). Declaring a second
   `preferencesDataStore(name = "settings")` makes DataStore throw "multiple DataStores active for the same file"
 
-### 7c. Event log
-- **Storage**: Room table `event_log` (database version 4), last 200 rows, written through `EventLogRepository`
-- **Components without Hilt** (receivers, GeofenceManager) use `context.eventLog()`; logging never throws
-- **Types**: GEOFENCE_ENTER, GEOFENCE_EXIT, ALERT_SENT, ALERT_SKIPPED, WORKER_RUN (single row, replaced on each
-  run), TRACKING_CHANGED, GEOFENCES_REGISTERED, BOOT, ERROR
-- **UI**: Settings → Event log, with share (plain text) and clear
+### 7c. Diagnostic log (event log)
+- **Opt-in debug tool**: off by default; `EventLogRepository.log()` writes nothing unless the DataStore key
+  `diagnostic_log_enabled` (`DIAGNOSTIC_LOG_ENABLED_KEY`) is true. Enabling shows what is recorded and that it stays
+  on the phone; disabling asks for confirmation and deletes every entry
+- **Storage**: Room table `event_log` (database version 5, migration 4→5 empties the table and indexes `timestamp`),
+  entries older than 7 days pruned on each write, hard cap 20,000 rows
+- **Components without Hilt** (receivers, GeofenceManager, Application) use `context.eventLog()`; logging never throws
+- **Types**: GEOFENCE_ENTER/EXIT (with the triggering fix: position, accuracy, age = delivery delay, distance to
+  center), ALERT_SENT, ALERT_SKIPPED, WORKER_RUN (one row per run: fix and source, nearest zone, start delay,
+  battery/screen/doze), STATE_CHANGED (worker changed a zone state), SYSTEM (Play services version, power saver,
+  standby bucket, permissions; logged only when it changes), PROCESS_START (previous exit reason), TRACKING_CHANGED,
+  GEOFENCES_REGISTERED, BOOT, ERROR
+- **Detail builders**: `diagnostics/Diagnostics.kt`; export with header in `diagnostics/DiagnosticReport.kt`
+- **UI**: Settings → Advanced options → Diagnostic log; the log screen has type filters, "Send to developer"
+  (email to dev@cussou.com with the `.txt` attached through FileProvider) and share
 - **Location**: `ui/eventlog/`, `EventLogRepositoryImpl.kt`
 
 ### 8. Notifications and Alerts
@@ -347,6 +356,11 @@ for p in gps network; do
   $ADB -s emulator-5554 shell cmd location providers set-test-provider-location $p --location 46.2044,6.1432 --accuracy 5
 done
 ```
+
+The debug build uses the application id `com.cussou.autotiq.debug` ("AutoTiq Debug"), so it can also be
+installed on a phone next to the Play Store build without touching it. Export the zones from the Play build and
+import them in the debug one, and turn tracking off in one of the two apps to avoid duplicate alerts. Launch it with
+`adb shell am start -n com.cussou.autotiq.debug/com.cussou.autotiq.MainActivity`.
 
 `adb emu geo fix` is unreliable for geofences: the emulated GPS only applies fixes while a client requests it.
 Expected sequence for a zone: far away → inside (ENTER, alert) → far away (EXIT) → inside (ENTER, alert again).

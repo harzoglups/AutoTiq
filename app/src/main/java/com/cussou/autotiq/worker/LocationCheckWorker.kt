@@ -16,6 +16,7 @@ import com.cussou.autotiq.R
 import com.cussou.autotiq.domain.model.EventType
 import com.cussou.autotiq.domain.repository.EventLogRepository
 import com.cussou.autotiq.domain.usecase.CheckProximityUseCase
+import com.cussou.autotiq.diagnostics.Diagnostics
 import com.cussou.autotiq.domain.usecase.GetSettingsUseCase
 import com.cussou.autotiq.geofence.GeofenceHelper
 import com.google.android.gms.location.LocationServices
@@ -40,7 +41,13 @@ class LocationCheckWorker @AssistedInject constructor(
         private const val TAG = "LocationCheckWorker"
         const val WORK_NAME = "location_check_work"
         private const val LOCATION_TIMEOUT_MS = 30000L // 30 seconds timeout for GPS cold start
+
+        /** Wall-clock time the run was planned for, set by [LocationWorkScheduler] (journal only). */
+        const val KEY_SCHEDULED_AT = "scheduled_at"
     }
+
+    /** Location returned by [getCurrentLocation] and where it came from, for the journal. */
+    private data class Fix(val location: Location, val source: String)
 
     /**
      * Required for expedited work on Android < 12.
@@ -63,6 +70,7 @@ class LocationCheckWorker @AssistedInject constructor(
 
     override suspend fun doWork(): Result {
         Log.d(TAG, "Starting location check...")
+        Diagnostics.recordSystemStateIfChanged(context, eventLog)
 
         // Check location permission
         if (ActivityCompat.checkSelfPermission(
@@ -142,15 +150,16 @@ class LocationCheckWorker @AssistedInject constructor(
             Log.d(TAG, "Current time is within at least one marker's time window, proceeding with GPS scan")
             
             // Get current location with fresh request
-            val location = getCurrentLocation(settings.checkIntervalSeconds)
+            val fix = getCurrentLocation(settings.checkIntervalSeconds)
 
-            if (location == null) {
+            if (fix == null) {
                 Log.w(TAG, "Location is null after timeout, will retry at next interval")
                 eventLog.log(EventType.ERROR, "Worker: no location obtained within ${LOCATION_TIMEOUT_MS / 1000}s")
                 rescheduleIfNeeded(settings.checkIntervalSeconds)
                 return Result.success()
             }
 
+            val location = fix.location
             Log.d(TAG, "Current location: ${location.latitude}, ${location.longitude}, accuracy: ${location.accuracy}m")
             
             // Check proximity - returns list of points we've entered
@@ -164,6 +173,26 @@ class LocationCheckWorker @AssistedInject constructor(
             Log.d(TAG, "Proximity check for ${checkResult.allPointsDetails.size} points (threshold: ${settings.proximityDistanceMeters}m, testMode: ${settings.testModeEnabled}):")
             checkResult.allPointsDetails.forEach { detail ->
                 Log.d(TAG, "  '${detail.point.name}': distance=${detail.distance.toInt()}m, isInside=${detail.isInside}, wasInside=${detail.wasInside}, triggered=${detail.triggered}")
+            }
+
+            val fixDescription = "fix ${Diagnostics.describeLocation(location)} (${fix.source})"
+            val nearest = checkResult.allPointsDetails.minByOrNull { it.distance }
+            val runDetails = buildString {
+                append(" [").append(fixDescription)
+                nearest?.let {
+                    append(", nearest '").append(it.point.name).append("' ").append(it.distance.toInt())
+                    append(" m, radius ").append(settings.proximityDistanceMeters).append(" m")
+                }
+                append("]")
+            }
+            // The worker overwrites every zone's state: log each change, they decide the next alerts
+            checkResult.allPointsDetails.filter { it.isInside != it.wasInside }.forEach { detail ->
+                eventLog.log(
+                    EventType.STATE_CHANGED,
+                    "Worker set '${detail.point.name}' to ${if (detail.isInside) "inside" else "outside"}: " +
+                        "${detail.distance.toInt()} m from center, radius ${settings.proximityDistanceMeters} m " +
+                        "[$fixDescription]"
+                )
             }
             
             // In test mode, trigger for ALL points currently inside (ignore wasInside state)
@@ -192,13 +221,14 @@ class LocationCheckWorker @AssistedInject constructor(
                         EventType.ALERT_SENT,
                         "Worker alert for ${activePoints.joinToString { "'${it.name}'" }}: $outcome"
                     )
+                    recordRun("alerted for ${activePoints.size} zone(s)", runDetails)
                 } else {
                     Log.d(TAG, "Entered ${pointsToTrigger.size} proximity zone(s) but none are active at current time: $currentHour:${currentMinute.toString().padStart(2, '0')}")
-                    recordRun("entered ${pointsToTrigger.size} zone(s) outside their time window, no alert")
+                    recordRun("entered ${pointsToTrigger.size} zone(s) outside their time window, no alert", runDetails)
                 }
             } else {
                 Log.d(TAG, "No proximity zones entered")
-                recordRun("checked ${checkResult.allPointsDetails.size} zones, none newly entered")
+                recordRun("checked ${checkResult.allPointsDetails.size} zones, none newly entered", runDetails)
             }
 
             // Reschedule for next check if interval < 15 minutes
@@ -222,14 +252,31 @@ class LocationCheckWorker @AssistedInject constructor(
     }
     
     /**
-     * Records the outcome of the latest run. Only one WORKER_RUN row is kept, so frequent runs
-     * show "when did the worker last run and what did it do" without flooding the journal.
+     * Records one line per run: outcome, location details, how late the run started and the
+     * device conditions (battery, screen, doze), so silent periods and late checks are visible.
      */
-    private suspend fun recordRun(outcome: String) {
-        eventLog.log(EventType.WORKER_RUN, "Worker: $outcome", replaceSameType = true)
+    private suspend fun recordRun(outcome: String, details: String = "") {
+        if (!eventLog.isEnabled()) return
+        val conditions = try {
+            Diagnostics.volatileState(context)
+        } catch (e: Exception) {
+            "conditions unavailable"
+        }
+        eventLog.log(EventType.WORKER_RUN, "Worker: $outcome$details; ${describeStartDelay()}$conditions")
     }
 
-    private suspend fun getCurrentLocation(checkIntervalSeconds: Int): Location? {
+    /**
+     * "started 42 s late, " when the scheduler recorded the planned time, otherwise empty.
+     * A run can also start early (forced by the system or adb).
+     */
+    private fun describeStartDelay(): String {
+        val scheduledAt = inputData.getLong(KEY_SCHEDULED_AT, 0L)
+        if (scheduledAt == 0L) return ""
+        val delaySeconds = (System.currentTimeMillis() - scheduledAt) / 1000
+        return if (delaySeconds >= 0) "started $delaySeconds s late, " else "started ${-delaySeconds} s early, "
+    }
+
+    private suspend fun getCurrentLocation(checkIntervalSeconds: Int): Fix? {
         return withTimeoutOrNull(LOCATION_TIMEOUT_MS) {
             try {
                 val fusedLocationClient = LocationServices.getFusedLocationProviderClient(context)
@@ -238,7 +285,7 @@ class LocationCheckWorker @AssistedInject constructor(
                 val lastLocation = fusedLocationClient.lastLocation.await()
                 if (lastLocation != null && isLocationRecent(lastLocation, checkIntervalSeconds)) {
                     Log.d(TAG, "Using recent cached location (age: ${(System.currentTimeMillis() - lastLocation.time) / 1000}s, accuracy: ${lastLocation.accuracy}m)")
-                    return@withTimeoutOrNull lastLocation
+                    return@withTimeoutOrNull Fix(lastLocation, "cached")
                 }
                 
                 if (lastLocation != null) {
@@ -261,10 +308,11 @@ class LocationCheckWorker @AssistedInject constructor(
                     
                     if (freshLocation != null) {
                         Log.d(TAG, "Got fresh location (accuracy: ${freshLocation.accuracy}m)")
-                        return@withTimeoutOrNull freshLocation
+                        return@withTimeoutOrNull Fix(freshLocation, "fresh")
                     } else {
                         Log.w(TAG, "Fresh location request returned null, using last known location if available")
-                        return@withTimeoutOrNull lastLocation // Fallback to last known even if old
+                        // Fallback to last known even if old
+                        return@withTimeoutOrNull lastLocation?.let { Fix(it, "old cached, fresh request failed") }
                     }
                 } else {
                     null
