@@ -1,6 +1,7 @@
 package com.cussou.autotiq.geofence
 
 import android.app.ActivityManager
+import android.app.KeyguardManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -8,9 +9,11 @@ import android.content.Context
 import android.content.Intent
 import android.media.AudioAttributes
 import android.os.Build
+import android.os.PowerManager
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
+import android.provider.Settings
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.cussou.autotiq.R
@@ -34,7 +37,9 @@ object GeofenceHelper {
      * Triggers the full proximity alert sequence:
      * 1. Vibrates the phone
      * 2. Shows notification with Fairtiq launch intent
-     * 3. Attempts direct Fairtiq launch if app is in foreground
+     * 3. Launches Fairtiq directly when Android allows it (app in foreground, or "Display over other apps"
+     *    granted). The full-screen intent alone only launches it when the screen is off: with the screen on,
+     *    even locked, Android downgrades it to a heads-up notification.
      *
      * @return a short description of what happened, for the diagnostic event log
      */
@@ -59,16 +64,27 @@ object GeofenceHelper {
             
             fairtiqIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
             
-            // If app is in foreground, try direct launch (will work!)
-            if (isAppInForeground) {
+            // Screen state decides what the full-screen intent does, so record it for the diagnostic log
+            val screenOn = (context.getSystemService(Context.POWER_SERVICE) as PowerManager).isInteractive
+            val locked = (context.getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager).isKeyguardLocked
+            val canDrawOverlays = Settings.canDrawOverlays(context)
+            Log.d(TAG, "Screen on: $screenOn, locked: $locked, display over other apps: $canDrawOverlays")
+
+            // Direct launch is allowed from the background only with "Display over other apps".
+            // When locked, Fairtiq opens behind the lock screen and shows up on unlock.
+            val directLaunch = if (isAppInForeground || canDrawOverlays) {
                 try {
                     context.startActivity(fairtiqIntent)
-                    Log.d(TAG, "Direct Fairtiq launch attempted (app was in foreground)")
+                    Log.d(TAG, "Direct Fairtiq launch attempted")
+                    "attempted"
                 } catch (e: Exception) {
-                    Log.e(TAG, "Direct launch failed even though app in foreground", e)
+                    Log.e(TAG, "Direct Fairtiq launch failed", e)
+                    "failed (${e.javaClass.simpleName})"
                 }
+            } else {
+                "not allowed"
             }
-            
+
             // Create PendingIntent for full-screen intent
             val pendingIntent = PendingIntent.getActivity(
                 context,
@@ -104,7 +120,7 @@ object GeofenceHelper {
             // Only use full-screen intent if we have permission
             if (canUseFullScreenIntent) {
                 notificationBuilder.setFullScreenIntent(pendingIntent, true)
-                Log.d(TAG, "Full-screen intent added to notification (will auto-launch Fairtiq when screen is locked)")
+                Log.d(TAG, "Full-screen intent added to notification (launches Fairtiq only if the screen is off)")
             } else {
                 Log.w(TAG, "Cannot use full-screen intent, user needs to grant permission in system settings")
             }
@@ -114,6 +130,8 @@ object GeofenceHelper {
             Log.d(TAG, "Notification sent (user must tap it to launch Fairtiq when screen is unlocked)")
 
             "vibrated, notification posted (appInForeground=$isAppInForeground, " +
+                "screenOn=$screenOn, locked=$locked, " +
+                "displayOverApps=$canDrawOverlays, directLaunch=$directLaunch, " +
                 "fullScreenIntent=$canUseFullScreenIntent, " +
                 "notificationsEnabled=${notificationManager.areNotificationsEnabled()})"
         } catch (e: Exception) {

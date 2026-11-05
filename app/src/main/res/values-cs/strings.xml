@@ -98,6 +98,9 @@
     <string name="battery_optimization_warning_title">Optimalizace baterie aktivní</string>
     <string name="battery_optimization_warning_message">Detekce na pozadí nemusí fungovat spolehlivě. Vypněte optimalizaci baterie pro AutoTiq.</string>
     <string name="battery_optimization_button">Vypnout optimalizaci</string>
+    <string name="overlay_permission_title">Otevřít Fairtiq i při zapnuté obrazovce</string>
+    <string name="overlay_permission_message">Když se upozornění spustí při zapnuté obrazovce (např. při odpojení telefonu), Android zobrazí jen oznámení. Povolte „Zobrazení přes ostatní aplikace“, aby AutoTiq mohl Fairtiq otevřít přímo. AutoTiq nikdy nic přes jiné aplikace nezobrazuje.</string>
+    <string name="overlay_permission_button">Povolit</string>
     <string name="battery_optimization_success">Optimalizace baterie vypnuta</string>
     <string name="battery_optimization_success_message">Detekce na pozadí připravena</string>
     <string name="battery_optimization_dialog_title">Detekována optimalizace baterie</string>

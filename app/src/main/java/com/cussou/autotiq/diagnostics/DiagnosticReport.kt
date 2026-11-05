@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
+import android.provider.Settings
 import androidx.core.content.FileProvider
 import com.cussou.autotiq.BuildConfig
 import com.cussou.autotiq.domain.model.AppSettings
@@ -61,6 +62,7 @@ object DiagnosticReport {
             )
             appendLine("  notifications ${notificationsState(context)}")
             appendLine("  full-screen intent ${fullScreenIntentState(context)}")
+            appendLine("  display over other apps ${if (Settings.canDrawOverlays(context)) "allowed" else "DENIED"}")
             appendLine("  battery optimization ${batteryOptimizationState(context)}")
             appendLine("  pause app activity if unused ${Diagnostics.pauseIfUnused(context)}")
             appendLine("  standby bucket ${Diagnostics.standbyBucket(context)}")

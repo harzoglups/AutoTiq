@@ -221,6 +221,7 @@ The app requires the following permissions, explained during onboarding:
 - `RECEIVE_BOOT_COMPLETED`: Auto-start tracking on device boot
 - `POST_NOTIFICATIONS`: Notification alerts (Android 13+)
 - `USE_FULL_SCREEN_INTENT`: Wake screen when entering zone
+- `SYSTEM_ALERT_WINDOW` ("Display over other apps", optional): Open Fairtiq from the background even when the screen is on (the full-screen intent only launches it when the screen is off)
 - `VIBRATE`: Phone vibration to alert you
 - `INTERNET`: Map tiles loading and location search
 

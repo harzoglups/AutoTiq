@@ -145,7 +145,8 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 - **Location**: `ui/eventlog/`, `EventLogRepositoryImpl.kt`
 
 ### 8. Notifications and Alerts
-- **Full-screen intent**: Launches Fairtiq and wakes screen even when locked
+- **Full-screen intent**: Launches Fairtiq only when the screen is off; with the screen on (even locked) Android shows a heads-up notification instead
+- **Display over other apps** (optional, Settings card): allows a direct `startActivity` of Fairtiq from the background, so it also opens when the screen is on
 - **Direct vibration**: Strong 3-burst pattern (500ms each) at max amplitude
 - **Permission flow**: Guided onboarding on first launch requests all necessary permissions
 - **Channel**: "Alertes de proximité" with HIGH importance

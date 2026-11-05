@@ -101,6 +101,9 @@
     <string name="battery_optimization_warning_title">Optimisation de batterie active</string>
     <string name="battery_optimization_warning_message">La détection en arrière-plan peut ne pas fonctionner correctement. Désactivez l\'optimisation de batterie pour AutoTiq.</string>
     <string name="battery_optimization_button">Désactiver l\'optimisation</string>
+    <string name="overlay_permission_title">Ouvrir Fairtiq même écran allumé</string>
+    <string name="overlay_permission_message">Si l\'alerte arrive alors que l\'écran est allumé (par exemple en débranchant le téléphone), Android affiche seulement une notification. Autorisez « Afficher par-dessus les autres applis » pour qu\'AutoTiq ouvre Fairtiq directement. AutoTiq n\'affiche jamais rien par-dessus les autres applis.</string>
+    <string name="overlay_permission_button">Autoriser</string>
     <string name="battery_optimization_success">Optimisation de batterie désactivée</string>
     <string name="battery_optimization_success_message">Détection en arrière-plan prête</string>
     <string name="battery_optimization_dialog_title">Optimisation de batterie détectée</string>

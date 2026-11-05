@@ -101,6 +101,9 @@
     <string name="battery_optimization_warning_title">Battery Optimization Active</string>
     <string name="battery_optimization_warning_message">Background detection may not work reliably. Disable battery optimization for AutoTiq.</string>
     <string name="battery_optimization_button">Disable Optimization</string>
+    <string name="overlay_permission_title">Open Fairtiq even when the screen is on</string>
+    <string name="overlay_permission_message">When the alert fires while your screen is on (for example when you unplug the phone), Android only shows a notification. Allow \"Display over other apps\" so AutoTiq can open Fairtiq directly. AutoTiq never draws anything over other apps.</string>
+    <string name="overlay_permission_button">Allow</string>
     <string name="battery_optimization_success">Battery optimization disabled</string>
     <string name="battery_optimization_success_message">Background detection ready</string>
     <string name="battery_optimization_dialog_title">Battery Optimization Detected</string>

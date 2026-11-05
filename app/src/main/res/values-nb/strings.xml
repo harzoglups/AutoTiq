@@ -98,6 +98,9 @@
     <string name="battery_optimization_warning_title">Batterioptimalisering aktiv</string>
     <string name="battery_optimization_warning_message">Bakgrunnsdeteksjon fungerer kanskje ikke pålitelig. Deaktiver batterioptimalisering for AutoTiq.</string>
     <string name="battery_optimization_button">Deaktiver optimalisering</string>
+    <string name="overlay_permission_title">Åpne Fairtiq selv når skjermen er på</string>
+    <string name="overlay_permission_message">Når varselet utløses mens skjermen er på (for eksempel når du kobler fra telefonen), viser Android bare et varsel. Tillat «Vis over andre apper» så AutoTiq kan åpne Fairtiq direkte. AutoTiq viser aldri noe over andre apper.</string>
+    <string name="overlay_permission_button">Tillat</string>
     <string name="battery_optimization_success">Batterioptimalisering deaktivert</string>
     <string name="battery_optimization_success_message">Bakgrunnsdeteksjon klar</string>
     <string name="battery_optimization_dialog_title">Batterioptimalisering oppdaget</string>

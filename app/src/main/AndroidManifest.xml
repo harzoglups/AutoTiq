@@ -17,6 +17,9 @@
     
     <!-- Full screen intent permission for notifications when screen is off -->
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+
+    <!-- Display over other apps: lets the app open Fairtiq from the background while the screen is on -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     
     <!-- Post notifications permission for Android 13+ -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />

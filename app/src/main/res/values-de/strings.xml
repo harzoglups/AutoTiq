@@ -101,6 +101,9 @@
     <string name="battery_optimization_warning_title">Akkuoptimierung aktiv</string>
     <string name="battery_optimization_warning_message">Hintergrunderkennung funktioniert möglicherweise nicht zuverlässig. Deaktivieren Sie die Akkuoptimierung für AutoTiq.</string>
     <string name="battery_optimization_button">Optimierung deaktivieren</string>
+    <string name="overlay_permission_title">Fairtiq auch bei eingeschaltetem Display öffnen</string>
+    <string name="overlay_permission_message">Wenn der Alarm bei eingeschaltetem Display ausgelöst wird (z. B. beim Abstecken des Telefons), zeigt Android nur eine Benachrichtigung. Erlaube „Über anderen Apps einblenden“, damit AutoTiq Fairtiq direkt öffnen kann. AutoTiq blendet nie etwas über anderen Apps ein.</string>
+    <string name="overlay_permission_button">Erlauben</string>
     <string name="battery_optimization_success">Akkuoptimierung deaktiviert</string>
     <string name="battery_optimization_success_message">Hintergrunderkennung bereit</string>
     <string name="battery_optimization_dialog_title">Akkuoptimierung erkannt</string>
