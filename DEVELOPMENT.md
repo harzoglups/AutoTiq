@@ -74,7 +74,13 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 ### 5. Anti-Spam Proximity
 - **Mechanism**: Store state (inside/outside) per point in Room
 - **Trigger**: Only on outside → inside transition
-- **Database**: Table `proximity_states` with `point_id` and `is_inside`
+- **Database**: Table `proximity_states` with `pointId`, `isInside` and `lastAlertAt` (DB v6)
+- **Worker reset**: the worker only sets a zone back to "outside" when the fix proves it
+  (`distance - accuracy > radius`); a coarse fix keeps it "inside" and is logged. The geofence EXIT does the
+  normal reset. Before, a ±300 m indoor fix reset the zone and the next accurate fix alerted again
+- **Anti-bounce** (Settings → Advanced options, on by default): no new alert for a zone within the configured
+  delay (1-720 min, default 30) of its last alert (`AlertDebounce`), in both the geofence receiver and the
+  worker. Test mode ignores it
 
 ### 6. Map and Location
 - **Auto-centering**: `locationOverlay.runOnFirstFix` + `controller.animateTo()` (only on first GPS fix)
@@ -124,6 +130,8 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
   and every later ENTER was skipped ("already inside")
 - **Registered**: when tracking is turned on, when a point is added/moved, when the radius changes, on boot
   and after an app update
+- **Retry**: a failed registration (e.g. `ApiException 20`, Play services disconnected) is retried once after
+  3 s, then at every worker run while the `registration_pending` flag (SharedPreferences `geofence_state`) is set
 - **Settings access**: receivers use the shared `Context.settingsDataStore` (data module). Declaring a second
   `preferencesDataStore(name = "settings")` makes DataStore throw "multiple DataStores active for the same file"
 

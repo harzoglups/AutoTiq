@@ -109,6 +109,10 @@
     <string name="battery_optimization_later">Più tardi</string>
     <string name="test_mode">Modalità Test</string>
     <string name="test_mode_desc">Attiva sempre le notifiche in una zona (ignora lo stato precedente)</string>
+    <string name="alert_debounce">Anti-rimbalzo</string>
+    <string name="alert_debounce_desc">Nessun nuovo avviso per la stessa zona durante il tempo scelto dopo il precedente (evita avvisi ripetuti al bordo della zona).</string>
+    <string name="alert_debounce_range">Tra %1$d e %2$d minuti</string>
+    <string name="minutes">Minuti</string>
     <string name="backup_restore">Backup e ripristino</string>
     <string name="export_zones">Esporta zone</string>
     <string name="import_zones">Importa zone</string>

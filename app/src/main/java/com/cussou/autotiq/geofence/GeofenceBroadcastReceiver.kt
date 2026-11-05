@@ -8,12 +8,15 @@ import android.util.Log
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.cussou.autotiq.data.local.ALERT_DEBOUNCE_ENABLED_KEY
+import com.cussou.autotiq.data.local.ALERT_DEBOUNCE_MINUTES_KEY
 import com.cussou.autotiq.data.local.AutoTiqDatabase
 import com.cussou.autotiq.data.local.entity.MapPointEntity
 import com.cussou.autotiq.data.local.entity.ProximityStateEntity
 import com.cussou.autotiq.data.local.settingsDataStore
 import com.cussou.autotiq.data.repository.eventLog
 import com.cussou.autotiq.diagnostics.Diagnostics
+import com.cussou.autotiq.domain.model.AlertDebounce
 import com.cussou.autotiq.domain.model.EventType
 import com.google.android.gms.location.Geofence
 import com.google.android.gms.location.GeofenceStatusCodes
@@ -143,7 +146,8 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
                 ProximityStateEntity(
                     pointId = pointId,
                     isInside = false,
-                    lastChecked = System.currentTimeMillis()
+                    lastChecked = System.currentTimeMillis(),
+                    lastAlertAt = previousState?.lastAlertAt ?: 0L,
                 )
             )
             val point = mapPointDao.getPointById(pointId)
@@ -194,6 +198,8 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
         val mapPointDao = database.mapPointDao()
 
         var shouldTrigger = false
+        val alertedPointIds = mutableListOf<Long>()
+        val now = System.currentTimeMillis()
         
         for (geofence in geofences) {
             val pointId = geofence.requestId.toLongOrNull()
@@ -242,6 +248,19 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
                         describeTrigger(triggeringLocation, pointEntity)
                 )
                 shouldTrigger = true
+                alertedPointIds.add(pointId)
+            } else if (!wasInside && AlertDebounce.isDebounced(
+                    previousState?.lastAlertAt ?: 0L, now, settings.alertDebounceEnabled, settings.alertDebounceMinutes
+                )
+            ) {
+                Log.d(TAG, "Point '${pointEntity.name}' alerted recently, skipping (anti-bounce)")
+                eventLog.log(
+                    EventType.ALERT_SKIPPED,
+                    "ENTER '${pointEntity.name}': entered again " +
+                        "${AlertDebounce.minutesSince(previousState?.lastAlertAt ?: 0L, now)} min after its last alert " +
+                        "(anti-bounce ${settings.alertDebounceMinutes} min), no alert" +
+                        describeTrigger(triggeringLocation, pointEntity)
+                )
             } else if (!wasInside) {
                 Log.d(TAG, "Point '${pointEntity.name}' transition: outside → inside, will trigger")
                 eventLog.log(
@@ -250,6 +269,7 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
                         describeTrigger(triggeringLocation, pointEntity)
                 )
                 shouldTrigger = true
+                alertedPointIds.add(pointId)
             } else {
                 Log.d(TAG, "Point '${pointEntity.name}' was already inside, skipping (wasInside=$wasInside)")
                 eventLog.log(
@@ -264,7 +284,8 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
                 ProximityStateEntity(
                     pointId = pointId,
                     isInside = true,
-                    lastChecked = System.currentTimeMillis()
+                    lastChecked = now,
+                    lastAlertAt = if (pointId in alertedPointIds) now else previousState?.lastAlertAt ?: 0L,
                 )
             )
         }
@@ -311,6 +332,8 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
                 val isTrackingEnabled = preferences[booleanPreferencesKey("location_tracking_enabled")] ?: false
                 val vibrationCount = preferences[intPreferencesKey("vibration_count")] ?: 3
                 val testModeEnabled = preferences[booleanPreferencesKey("test_mode_enabled")] ?: false
+                val alertDebounceEnabled = preferences[ALERT_DEBOUNCE_ENABLED_KEY] ?: true
+                val alertDebounceMinutes = preferences[ALERT_DEBOUNCE_MINUTES_KEY] ?: AlertDebounce.DEFAULT_MINUTES
                 val weekdaysString = preferences[stringPreferencesKey("active_weekdays")] 
                     ?: "1,2,3,4,5,6,7" // Default: all days
                 val activeWeekdays = try {
@@ -319,13 +342,15 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
                     setOf(1, 2, 3, 4, 5, 6, 7)
                 }
                 
-                Log.d(TAG, "Read settings: tracking=$isTrackingEnabled, vibrations=$vibrationCount, testMode=$testModeEnabled")
+                Log.d(TAG, "Read settings: tracking=$isTrackingEnabled, vibrations=$vibrationCount, testMode=$testModeEnabled, antiBounce=$alertDebounceEnabled ($alertDebounceMinutes min)")
                 
                 GeofenceSettings(
                     isTrackingEnabled = isTrackingEnabled,
                     vibrationCount = vibrationCount,
                     testModeEnabled = testModeEnabled,
-                    activeWeekdays = activeWeekdays
+                    activeWeekdays = activeWeekdays,
+                    alertDebounceEnabled = alertDebounceEnabled,
+                    alertDebounceMinutes = alertDebounceMinutes,
                 )
             } ?: run {
                 // Timeout - DataStore might be locked, assume tracking is enabled
@@ -379,6 +404,8 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
         val isTrackingEnabled: Boolean,
         val vibrationCount: Int,
         val testModeEnabled: Boolean,
-        val activeWeekdays: Set<Int>
+        val activeWeekdays: Set<Int>,
+        val alertDebounceEnabled: Boolean = true,
+        val alertDebounceMinutes: Int = AlertDebounce.DEFAULT_MINUTES,
     )
 }

@@ -60,6 +60,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cussou.autotiq.BuildConfig
 import com.cussou.autotiq.R
+import com.cussou.autotiq.domain.model.AlertDebounce
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -856,6 +857,71 @@ fun SettingsScreen(
                         checked = settings.testModeEnabled,
                         onCheckedChange = { viewModel.updateTestMode(it) }
                     )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            SettingCard {
+                Column {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.alert_debounce),
+                                style = MaterialTheme.typography.titleMedium
+                            )
+                            Text(
+                                text = stringResource(R.string.alert_debounce_desc),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Switch(
+                            checked = settings.alertDebounceEnabled,
+                            onCheckedChange = { viewModel.updateAlertDebounce(it) }
+                        )
+                    }
+                    if (settings.alertDebounceEnabled) {
+                        var debounceText by remember(settings.alertDebounceMinutes) {
+                            mutableStateOf(settings.alertDebounceMinutes.toString())
+                        }
+                        val debounceValid = debounceText.toIntOrNull()
+                            ?.let { it in AlertDebounce.MIN_MINUTES..AlertDebounce.MAX_MINUTES } == true
+                        OutlinedTextField(
+                            value = debounceText,
+                            onValueChange = { newValue: String ->
+                                debounceText = newValue
+                                newValue.toIntOrNull()?.let { minutes: Int ->
+                                    if (minutes in AlertDebounce.MIN_MINUTES..AlertDebounce.MAX_MINUTES) {
+                                        viewModel.updateAlertDebounceMinutes(minutes)
+                                    }
+                                }
+                            },
+                            label = { Text(stringResource(R.string.minutes)) },
+                            isError = !debounceValid,
+                            supportingText = if (debounceValid) {
+                                null
+                            } else {
+                                {
+                                    Text(
+                                        stringResource(
+                                            R.string.alert_debounce_range,
+                                            AlertDebounce.MIN_MINUTES,
+                                            AlertDebounce.MAX_MINUTES,
+                                        )
+                                    )
+                                }
+                            },
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 12.dp),
+                            singleLine = true
+                        )
+                    }
                 }
             }
 

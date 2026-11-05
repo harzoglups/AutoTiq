@@ -14,6 +14,7 @@ import com.google.android.gms.location.Geofence
 import com.google.android.gms.location.GeofencingClient
 import com.google.android.gms.location.GeofencingRequest
 import com.google.android.gms.location.LocationServices
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.tasks.await
 
 /**
@@ -44,6 +45,21 @@ class GeofenceManager(private val context: Context) {
         
         // Loitering delay for DWELL transitions (not currently used, but available)
         private const val GEOFENCE_LOITERING_DELAY_MS = 0
+
+        // A failed registration is retried once right away (Play services often reconnects within
+        // seconds), then at every worker run while the "pending" flag is set
+        private const val REGISTRATION_RETRY_DELAY_MS = 3000L
+        private const val PREFS_NAME = "geofence_state"
+        private const val KEY_REGISTRATION_PENDING = "registration_pending"
+    }
+
+    private val prefs by lazy { context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE) }
+
+    /** True when the last registration of all geofences failed and must be retried. */
+    fun isRegistrationPending(): Boolean = prefs.getBoolean(KEY_REGISTRATION_PENDING, false)
+
+    private fun setRegistrationPending(pending: Boolean) {
+        prefs.edit().putBoolean(KEY_REGISTRATION_PENDING, pending).apply()
     }
 
     private val geofencingClient: GeofencingClient = LocationServices.getGeofencingClient(context)
@@ -108,6 +124,7 @@ class GeofenceManager(private val context: Context) {
         if (!hasLocationPermission()) {
             Log.e(TAG, "Cannot register geofences: location permission not granted")
             context.eventLog().log(EventType.ERROR, "Geofences not registered: location permission missing")
+            setRegistrationPending(true)
             return 0
         }
 
@@ -119,23 +136,37 @@ class GeofenceManager(private val context: Context) {
         val geofences = points.take(100).map { buildGeofence(it, radiusMeters) }
         val request = buildGeofenceRequest(geofences)
 
-        return try {
-            geofencingClient.addGeofences(request, geofencePendingIntent).await()
-            Log.d(TAG, "Registered ${geofences.size} geofences (radius=${radiusMeters}m)")
-            context.eventLog().log(
-                EventType.GEOFENCES_REGISTERED,
-                "Registered ${geofences.size} geofences (radius ${radiusMeters.toInt()} m)"
-            )
-            geofences.size
-        } catch (e: SecurityException) {
-            Log.e(TAG, "Security exception registering geofences", e)
-            context.eventLog().log(EventType.ERROR, "Geofence registration refused (SecurityException): ${e.message}")
-            0
-        } catch (e: Exception) {
-            Log.e(TAG, "Error registering geofences", e)
-            context.eventLog().log(EventType.ERROR, "Geofence registration failed: ${e.javaClass.simpleName}: ${e.message}")
-            0
+        for (attempt in 1..2) {
+            try {
+                geofencingClient.addGeofences(request, geofencePendingIntent).await()
+                Log.d(TAG, "Registered ${geofences.size} geofences (radius=${radiusMeters}m)")
+                val retryNote = if (attempt > 1) " on the second attempt" else ""
+                context.eventLog().log(
+                    EventType.GEOFENCES_REGISTERED,
+                    "Registered ${geofences.size} geofences (radius ${radiusMeters.toInt()} m)$retryNote"
+                )
+                setRegistrationPending(false)
+                return geofences.size
+            } catch (e: SecurityException) {
+                // A missing permission does not fix itself in seconds: leave it to the next worker run
+                Log.e(TAG, "Security exception registering geofences", e)
+                context.eventLog().log(
+                    EventType.ERROR,
+                    "Geofence registration refused (SecurityException): ${e.message}; retried at the next check"
+                )
+                break
+            } catch (e: Exception) {
+                Log.e(TAG, "Error registering geofences (attempt $attempt)", e)
+                val next = if (attempt == 1) "retrying in ${REGISTRATION_RETRY_DELAY_MS / 1000} s" else "retried at the next check"
+                context.eventLog().log(
+                    EventType.ERROR,
+                    "Geofence registration failed: ${e.javaClass.simpleName}: ${e.message}; $next"
+                )
+                if (attempt == 1) delay(REGISTRATION_RETRY_DELAY_MS)
+            }
         }
+        setRegistrationPending(true)
+        return 0
     }
 
     /**
@@ -163,6 +194,8 @@ class GeofenceManager(private val context: Context) {
     suspend fun unregisterAllGeofences(): Boolean {
         return try {
             geofencingClient.removeGeofences(geofencePendingIntent).await()
+            // Nothing left to retry: tracking was turned off or a new registration follows
+            setRegistrationPending(false)
             Log.d(TAG, "Unregistered all geofences")
             true
         } catch (e: Exception) {

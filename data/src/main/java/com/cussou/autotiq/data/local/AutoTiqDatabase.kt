@@ -15,7 +15,7 @@ import com.cussou.autotiq.data.local.entity.ProximityStateEntity
 
 @Database(
     entities = [MapPointEntity::class, ProximityStateEntity::class, EventLogEntity::class],
-    version = 5,
+    version = 6,
     exportSchema = false
 )
 abstract class AutoTiqDatabase : RoomDatabase() {
@@ -39,7 +39,7 @@ abstract class AutoTiqDatabase : RoomDatabase() {
                     AutoTiqDatabase::class.java,
                     "autotiq_database"
                 )
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
                     .build()
                     .also { INSTANCE = it }
             }
@@ -108,5 +108,12 @@ val MIGRATION_4_5 = object : Migration(4, 5) {
         db.execSQL("DELETE FROM event_log")
         // Entries are now pruned by age
         db.execSQL("CREATE INDEX IF NOT EXISTS index_event_log_timestamp ON event_log (timestamp)")
+    }
+}
+
+val MIGRATION_5_6 = object : Migration(5, 6) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        // Time of the last alert per zone, for the anti-bounce delay
+        db.execSQL("ALTER TABLE proximity_states ADD COLUMN lastAlertAt INTEGER NOT NULL DEFAULT 0")
     }
 }

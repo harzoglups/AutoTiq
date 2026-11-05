@@ -112,6 +112,10 @@
     <string name="battery_optimization_later">Später</string>
     <string name="test_mode">Testmodus</string>
     <string name="test_mode_desc">Benachrichtigungen immer in einer Zone auslösen (vorherigen Status ignorieren)</string>
+    <string name="alert_debounce">Prellschutz</string>
+    <string name="alert_debounce_desc">Kein neuer Alarm für dieselbe Zone innerhalb der gewählten Zeit nach dem letzten (verhindert wiederholte Alarme am Zonenrand).</string>
+    <string name="alert_debounce_range">Zwischen %1$d und %2$d Minuten</string>
+    <string name="minutes">Minuten</string>
     <string name="backup_restore">Sicherung &amp; Wiederherstellung</string>
     <string name="export_zones">Zonen exportieren</string>
     <string name="import_zones">Zonen importieren</string>

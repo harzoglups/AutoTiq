@@ -262,6 +262,18 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
+    fun updateAlertDebounce(enabled: Boolean) {
+        viewModelScope.launch {
+            updateSettingsUseCase.updateAlertDebounce(enabled)
+        }
+    }
+
+    fun updateAlertDebounceMinutes(minutes: Int) {
+        viewModelScope.launch {
+            updateSettingsUseCase.updateAlertDebounceMinutes(minutes)
+        }
+    }
+
     /**
      * Turns the diagnostic journal on or off. Turning it off also deletes every entry: the journal
      * holds locations and is only meant to be kept while troubleshooting.

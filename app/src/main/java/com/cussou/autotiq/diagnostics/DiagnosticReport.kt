@@ -53,6 +53,9 @@ object DiagnosticReport {
             appendLine("  check interval ${settings.checkIntervalSeconds} s, radius ${settings.proximityDistanceMeters} m")
             appendLine("  active days ${settings.activeWeekdays.sorted().joinToString(",")} (1 = Monday)")
             appendLine("  vibrations ${settings.vibrationCount}, test mode ${if (settings.testModeEnabled) "ON" else "off"}")
+            appendLine(
+                "  anti-bounce ${if (settings.alertDebounceEnabled) "on, ${settings.alertDebounceMinutes} min" else "OFF"}"
+            )
             appendLine()
             appendLine("Permissions and system:")
             appendLine("  fine location ${Diagnostics.grantedOrNot(context, Manifest.permission.ACCESS_FINE_LOCATION)}")

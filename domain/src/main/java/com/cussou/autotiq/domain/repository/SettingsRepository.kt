@@ -16,4 +16,6 @@ interface SettingsRepository {
     suspend fun updateThemeMode(themeMode: ThemeMode)
     suspend fun updateTestModeEnabled(enabled: Boolean)
     suspend fun updateDiagnosticLogEnabled(enabled: Boolean)
+    suspend fun updateAlertDebounceEnabled(enabled: Boolean)
+    suspend fun updateAlertDebounceMinutes(minutes: Int)
 }

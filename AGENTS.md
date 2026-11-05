@@ -109,7 +109,9 @@ Clean Architecture with 3 layers: **domain** (pure Kotlin), **data** (Android), 
 - For intervals < 900s: Uses OneTimeWorkRequest with auto-rescheduling (WorkManager PeriodicWork min is 15min)
 - Checks proximity to all saved points using Haversine formula (pure Kotlin, no Android deps in domain)
 - Launches Fairtiq app (`com.fairtiq.android`) and vibrates when entering a zone
-- Tracks proximity state per point in Room to avoid repeated triggers (outside → inside only)
+- Tracks proximity state per point in Room to avoid repeated triggers (outside → inside only); the worker only resets a zone to outside when `distance - accuracy > radius`
+- Anti-bounce (`AlertDebounce`, on by default): no new alert for a zone within the configured delay (default 30 min) of its `lastAlertAt`; always preserve `lastAlertAt` when writing a proximity state
+- A failed geofence registration is retried once, then by every worker run (`GeofenceManager.isRegistrationPending`)
 
 ## Testing
 - Unit tests in `domain/` use JUnit + MockK, coroutines test with `kotlinx-coroutines-test` and `runTest`

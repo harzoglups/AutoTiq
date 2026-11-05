@@ -21,6 +21,10 @@ class ProximityRepositoryImpl @Inject constructor(
         dao.insertProximityState(state.toEntity())
     }
 
+    override suspend fun markAlerted(pointId: Long, timestamp: Long) {
+        dao.updateLastAlertAt(pointId, timestamp)
+    }
+
     override suspend fun clearProximityState(pointId: Long) {
         dao.deleteProximityState(pointId)
     }

@@ -42,4 +42,12 @@ class UpdateSettingsUseCase(
     suspend fun updateDiagnosticLog(enabled: Boolean) {
         repository.updateDiagnosticLogEnabled(enabled)
     }
+
+    suspend fun updateAlertDebounce(enabled: Boolean) {
+        repository.updateAlertDebounceEnabled(enabled)
+    }
+
+    suspend fun updateAlertDebounceMinutes(minutes: Int) {
+        repository.updateAlertDebounceMinutes(minutes)
+    }
 }

@@ -13,12 +13,14 @@ import androidx.work.CoroutineWorker
 import androidx.work.ForegroundInfo
 import androidx.work.WorkerParameters
 import com.cussou.autotiq.R
+import com.cussou.autotiq.domain.model.AlertDebounce
 import com.cussou.autotiq.domain.model.EventType
 import com.cussou.autotiq.domain.repository.EventLogRepository
 import com.cussou.autotiq.domain.usecase.CheckProximityUseCase
 import com.cussou.autotiq.diagnostics.Diagnostics
 import com.cussou.autotiq.domain.usecase.GetSettingsUseCase
 import com.cussou.autotiq.geofence.GeofenceHelper
+import com.cussou.autotiq.geofence.GeofenceManager
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import dagger.assisted.Assisted
@@ -128,6 +130,14 @@ class LocationCheckWorker @AssistedInject constructor(
                 rescheduleIfNeeded(settings.checkIntervalSeconds)
                 return Result.success()
             }
+
+            // A failed geofence registration (e.g. Play services restarting) is retried at every run
+            val geofenceManager = GeofenceManager(context)
+            if (geofenceManager.isRegistrationPending()) {
+                Log.d(TAG, "Previous geofence registration failed, retrying")
+                eventLog.log(EventType.GEOFENCES_REGISTERED, "Worker: retrying the failed geofence registration")
+                geofenceManager.registerAllGeofences(allPoints, settings.proximityDistanceMeters.toFloat())
+            }
             
             // Check if current time is within any point's time window
             val currentHour = calendar.get(java.util.Calendar.HOUR_OF_DAY)
@@ -166,7 +176,8 @@ class LocationCheckWorker @AssistedInject constructor(
             val checkResult = checkProximityUseCase.invokeWithDetails(
                 currentLatitude = location.latitude,
                 currentLongitude = location.longitude,
-                proximityDistanceMeters = settings.proximityDistanceMeters
+                proximityDistanceMeters = settings.proximityDistanceMeters,
+                accuracyMeters = if (location.hasAccuracy()) location.accuracy else 0f,
             )
             
             // Log detailed information about all points
@@ -194,13 +205,37 @@ class LocationCheckWorker @AssistedInject constructor(
                         "[$fixDescription]"
                 )
             }
+            checkResult.allPointsDetails.filter { it.keptInsideUncertain }.forEach { detail ->
+                eventLog.log(
+                    EventType.STATE_CHANGED,
+                    "Worker kept '${detail.point.name}' inside: ${detail.distance.toInt()} m from center, " +
+                        "radius ${settings.proximityDistanceMeters} m, but the fix is not accurate enough " +
+                        "to prove the zone was left [$fixDescription]"
+                )
+            }
             
             // In test mode, trigger for ALL points currently inside (ignore wasInside state)
             val pointsToTrigger = if (settings.testModeEnabled) {
                 Log.d(TAG, "TEST MODE: Triggering for all points currently inside, ignoring previous state")
                 checkResult.allPointsDetails.filter { it.isInside }.map { it.point }
             } else {
-                checkResult.pointsToTrigger
+                // Anti-bounce: a zone that alerted shortly before does not alert again
+                val now = System.currentTimeMillis()
+                val (debounced, allowed) = checkResult.allPointsDetails.filter { it.triggered }.partition {
+                    AlertDebounce.isDebounced(
+                        it.lastAlertAt, now, settings.alertDebounceEnabled, settings.alertDebounceMinutes
+                    )
+                }
+                debounced.forEach { detail ->
+                    Log.d(TAG, "'${detail.point.name}' alerted recently, skipping (anti-bounce)")
+                    eventLog.log(
+                        EventType.ALERT_SKIPPED,
+                        "Worker: '${detail.point.name}' entered again " +
+                            "${AlertDebounce.minutesSince(detail.lastAlertAt, now)} min after its last alert " +
+                            "(anti-bounce ${settings.alertDebounceMinutes} min), no alert [$fixDescription]"
+                    )
+                }
+                allowed.map { it.point }
             }
 
             if (pointsToTrigger.isNotEmpty()) {
@@ -217,6 +252,7 @@ class LocationCheckWorker @AssistedInject constructor(
                     }
                     // Use shared alert helper
                     val outcome = GeofenceHelper.triggerProximityAlert(context, settings.vibrationCount)
+                    checkProximityUseCase.markAlerted(activePoints.map { it.id }, System.currentTimeMillis())
                     eventLog.log(
                         EventType.ALERT_SENT,
                         "Worker alert for ${activePoints.joinToString { "'${it.name}'" }}: $outcome"

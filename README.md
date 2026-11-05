@@ -53,6 +53,7 @@ This way, you'll never forget to start your journey in Fairtiq, avoiding unneces
   - Enable/disable tracking
   - Weekday selection: choose which days GPS monitoring is active (battery saving)
 - **Anti-spam**: Only triggers once per zone entry (requires leaving and returning; the exit is detected by the geofence EXIT transition)
+- **Anti-bounce** (on by default, Settings → Advanced options): no new alert for the same zone within a configurable delay (30 minutes by default) of the previous one
 - **Multilingual**: English, French, German, Spanish, Italian, Portuguese
 
 ## 📱 Installation

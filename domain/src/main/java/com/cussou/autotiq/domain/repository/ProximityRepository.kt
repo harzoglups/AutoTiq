@@ -7,4 +7,7 @@ interface ProximityRepository {
     fun getProximityState(pointId: Long): Flow<ProximityState?>
     suspend fun updateProximityState(state: ProximityState)
     suspend fun clearProximityState(pointId: Long)
+
+    /** Records that an alert was sent for [pointId] at [timestamp] (the state row must exist). */
+    suspend fun markAlerted(pointId: Long, timestamp: Long)
 }

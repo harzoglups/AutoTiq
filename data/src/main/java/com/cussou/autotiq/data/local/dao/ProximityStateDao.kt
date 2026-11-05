@@ -18,6 +18,9 @@ interface ProximityStateDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertProximityState(state: ProximityStateEntity)
     
+    @Query("UPDATE proximity_states SET lastAlertAt = :timestamp WHERE pointId = :pointId")
+    suspend fun updateLastAlertAt(pointId: Long, timestamp: Long)
+
     @Query("DELETE FROM proximity_states WHERE pointId = :pointId")
     suspend fun deleteProximityState(pointId: Long)
 }

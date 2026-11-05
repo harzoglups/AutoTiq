@@ -7,7 +7,8 @@ fun ProximityStateEntity.toDomain(): ProximityState {
     return ProximityState(
         pointId = pointId,
         isInside = isInside,
-        lastChecked = lastChecked
+        lastChecked = lastChecked,
+        lastAlertAt = lastAlertAt,
     )
 }
 
@@ -15,6 +16,7 @@ fun ProximityState.toEntity(): ProximityStateEntity {
     return ProximityStateEntity(
         pointId = pointId,
         isInside = isInside,
-        lastChecked = lastChecked
+        lastChecked = lastChecked,
+        lastAlertAt = lastAlertAt,
     )
 }

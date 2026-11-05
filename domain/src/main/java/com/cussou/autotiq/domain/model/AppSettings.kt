@@ -10,6 +10,8 @@ data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM, // Theme preference (default: follow system)
     val testModeEnabled: Boolean = false, // Test mode: always trigger notifications even if already inside zone
     val diagnosticLogEnabled: Boolean = false, // Diagnostic journal: nothing is recorded unless the user turns it on
+    val alertDebounceEnabled: Boolean = true, // Anti-bounce: no new alert for a zone shortly after the previous one
+    val alertDebounceMinutes: Int = AlertDebounce.DEFAULT_MINUTES, // Anti-bounce delay
 )
 
 enum class MapLayerType {

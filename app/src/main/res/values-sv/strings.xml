@@ -109,6 +109,10 @@
     <string name="battery_optimization_later">Senare</string>
     <string name="test_mode">Testläge</string>
     <string name="test_mode_desc">Trigga alltid aviseringar i en zon (ignorera tidigare tillstånd)</string>
+    <string name="alert_debounce">Studsskydd</string>
+    <string name="alert_debounce_desc">Ingen ny varning för samma zon under den valda tiden efter den förra (undviker upprepade varningar vid zonens kant).</string>
+    <string name="alert_debounce_range">Mellan %1$d och %2$d minuter</string>
+    <string name="minutes">Minuter</string>
     <string name="backup_restore">Säkerhetskopiering &amp; återställning</string>
     <string name="export_zones">Exportera zoner</string>
     <string name="import_zones">Importera zoner</string>

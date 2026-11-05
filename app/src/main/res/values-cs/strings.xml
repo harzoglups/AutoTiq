@@ -109,6 +109,10 @@
     <string name="battery_optimization_later">Později</string>
     <string name="test_mode">Testovací režim</string>
     <string name="test_mode_desc">Vždy spustit oznámení v zóně (ignorovat předchozí stav)</string>
+    <string name="alert_debounce">Ochrana proti opakování</string>
+    <string name="alert_debounce_desc">Žádné nové upozornění pro stejnou zónu po zvolenou dobu od předchozího (zabraňuje opakovaným upozorněním na okraji zóny).</string>
+    <string name="alert_debounce_range">%1$d až %2$d minut</string>
+    <string name="minutes">Minuty</string>
     <string name="backup_restore">Zálohování &amp; Obnovení</string>
     <string name="export_zones">Exportovat zóny</string>
     <string name="import_zones">Importovat zóny</string>

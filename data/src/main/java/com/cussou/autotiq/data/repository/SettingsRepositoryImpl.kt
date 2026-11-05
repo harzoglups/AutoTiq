@@ -5,8 +5,11 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.cussou.autotiq.data.local.ALERT_DEBOUNCE_ENABLED_KEY
+import com.cussou.autotiq.data.local.ALERT_DEBOUNCE_MINUTES_KEY
 import com.cussou.autotiq.data.local.DIAGNOSTIC_LOG_ENABLED_KEY
 import com.cussou.autotiq.data.local.settingsDataStore
+import com.cussou.autotiq.domain.model.AlertDebounce
 import com.cussou.autotiq.domain.model.AppSettings
 import com.cussou.autotiq.domain.model.MapLayerType
 import com.cussou.autotiq.domain.model.ThemeMode
@@ -63,6 +66,8 @@ class SettingsRepositoryImpl @Inject constructor(
                 themeMode = themeMode,
                 testModeEnabled = preferences[PreferencesKeys.TEST_MODE_ENABLED] ?: false,
                 diagnosticLogEnabled = preferences[DIAGNOSTIC_LOG_ENABLED_KEY] ?: false,
+                alertDebounceEnabled = preferences[ALERT_DEBOUNCE_ENABLED_KEY] ?: true,
+                alertDebounceMinutes = preferences[ALERT_DEBOUNCE_MINUTES_KEY] ?: AlertDebounce.DEFAULT_MINUTES,
             )
         }
     }
@@ -118,6 +123,18 @@ class SettingsRepositoryImpl @Inject constructor(
     override suspend fun updateDiagnosticLogEnabled(enabled: Boolean) {
         context.settingsDataStore.edit { preferences ->
             preferences[DIAGNOSTIC_LOG_ENABLED_KEY] = enabled
+        }
+    }
+
+    override suspend fun updateAlertDebounceEnabled(enabled: Boolean) {
+        context.settingsDataStore.edit { preferences ->
+            preferences[ALERT_DEBOUNCE_ENABLED_KEY] = enabled
+        }
+    }
+
+    override suspend fun updateAlertDebounceMinutes(minutes: Int) {
+        context.settingsDataStore.edit { preferences ->
+            preferences[ALERT_DEBOUNCE_MINUTES_KEY] = minutes
         }
     }
 }

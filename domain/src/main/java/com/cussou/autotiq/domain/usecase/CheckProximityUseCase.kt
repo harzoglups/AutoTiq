@@ -22,9 +22,17 @@ class CheckProximityUseCase(
     data class PointCheckDetail(
         val point: MapPoint,
         val distance: Float,
+        /** State saved for the zone after this check. */
         val isInside: Boolean,
         val wasInside: Boolean,
-        val triggered: Boolean
+        val triggered: Boolean,
+        /**
+         * The fix was outside the radius, but its accuracy did not prove the user left: the zone was
+         * kept "inside" (the geofence EXIT resets it when the user really leaves).
+         */
+        val keptInsideUncertain: Boolean = false,
+        /** Time of the last alert for this zone (0 = never). */
+        val lastAlertAt: Long = 0L,
     )
 
     suspend operator fun invoke(
@@ -35,11 +43,21 @@ class CheckProximityUseCase(
         val result = invokeWithDetails(currentLatitude, currentLongitude, proximityDistanceMeters)
         return result.pointsToTrigger
     }
-    
+
+    /**
+     * Compares the fix with every zone and saves the new state.
+     *
+     * A zone becomes "inside" as soon as the fix is within the radius. It only goes back to "outside"
+     * when the fix proves it, i.e. `distance - accuracy > radius`: a coarse fix (e.g. ±300 m indoors)
+     * must not reset a zone the user is still in, or the next accurate fix would alert again.
+     *
+     * @param accuracyMeters horizontal accuracy of the fix (0 when unknown)
+     */
     suspend fun invokeWithDetails(
         currentLatitude: Double,
         currentLongitude: Double,
-        proximityDistanceMeters: Int
+        proximityDistanceMeters: Int,
+        accuracyMeters: Float = 0f,
     ): ProximityCheckDetails {
         val points = mapPointRepository.getAllPoints().first()
         val pointsToTrigger = mutableListOf<MapPoint>()
@@ -53,38 +71,48 @@ class CheckProximityUseCase(
                 point.longitude
             )
 
-            val isInside = distance <= proximityDistanceMeters
+            val fixInside = distance <= proximityDistanceMeters
             val previousState = proximityRepository.getProximityState(point.id).first()
             val wasInside = previousState?.isInside ?: false
+            val provenOutside = distance - accuracyMeters.coerceAtLeast(0f) > proximityDistanceMeters
+            val keptInsideUncertain = wasInside && !fixInside && !provenOutside
+            val isInside = fixInside || keptInsideUncertain
 
-            // Trigger if:
-            // 1. We're inside the zone AND
-            // 2. Either we have no previous state OR we were outside before
-            val triggered = isInside && (previousState == null || !previousState.isInside)
+            // Trigger only on an outside -> inside transition (no previous state counts as outside)
+            val triggered = fixInside && !wasInside
             if (triggered) {
                 pointsToTrigger.add(point)
             }
-            
+
+            val lastAlertAt = previousState?.lastAlertAt ?: 0L
             allPointsDetails.add(
                 PointCheckDetail(
                     point = point,
                     distance = distance,
                     isInside = isInside,
                     wasInside = wasInside,
-                    triggered = triggered
+                    triggered = triggered,
+                    keptInsideUncertain = keptInsideUncertain,
+                    lastAlertAt = lastAlertAt,
                 )
             )
 
-            // Update the state
+            // Update the state, keeping the time of the last alert
             proximityRepository.updateProximityState(
                 ProximityState(
                     pointId = point.id,
-                    isInside = isInside
+                    isInside = isInside,
+                    lastAlertAt = lastAlertAt,
                 )
             )
         }
 
         return ProximityCheckDetails(pointsToTrigger, allPointsDetails)
+    }
+
+    /** Records the alert time of the zones that just alerted (anti-bounce). */
+    suspend fun markAlerted(pointIds: Collection<Long>, timestamp: Long) {
+        pointIds.forEach { proximityRepository.markAlerted(it, timestamp) }
     }
 
     private fun calculateDistance(
