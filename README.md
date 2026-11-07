@@ -402,6 +402,19 @@ The version is determined by analyzing your commit messages:
 
 **Priority**: MAJOR > MINOR > PATCH. If you have both `feat:` and `fix:` commits, you'll get a MINOR bump.
 
+## ⚠️ Disclaimer
+
+"Fairtiq" is a registered trademark of Fairtiq AG. AutoTiq is an independent application, not affiliated with,
+sponsored by, or endorsed by Fairtiq AG. AutoTiq is only a reminder: users remain responsible for checking in and
+holding a valid ticket. It is provided "as is", without any warranty; the developer cannot be held liable for missed
+or late alerts, fines, or any other damage resulting from its use.
+
+## 🛠️ Support
+
+AutoTiq is a free personal project maintained in my spare time. Replies to issues, messages and reviews, and bug
+fixes, can take a long time, with no guaranteed delay. Contact: dev@cussou.com or
+[GitHub Issues](https://github.com/harzoglups/AutoTiq/issues).
+
 ## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

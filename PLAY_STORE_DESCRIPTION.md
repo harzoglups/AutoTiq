@@ -9,14 +9,14 @@ AutoTiq
 
 ### Description courte (80 caractères max)
 ```
-Ne payez plus d'amendes pour avoir oublié de lancer Fairtiq !
+Rappel automatique pour lancer Fairtiq en arrivant en gare
 ```
 
 ### Description complète
 ```
-🚆 AutoTiq - Ne payez plus d'amendes pour avoir oublié de lancer Fairtiq !
+🚆 AutoTiq - Rappel automatique pour lancer Fairtiq en arrivant en gare
 
-AutoTiq détecte automatiquement quand l'utilisateur approche de ses gares et stations habituelles, et rappelle de lancer l'application Fairtiq pour valider le trajet. Fini les amendes pour check-in oublié !
+AutoTiq détecte automatiquement quand l'utilisateur approche de ses gares et stations habituelles, et rappelle de lancer l'application Fairtiq pour valider le trajet. Moins de risque d'oublier son check-in !
 
 📍 Disponible dans 9 pays : Suisse, Liechtenstein, Allemagne, France, Autriche, Italie, République Tchèque, Suède, Norvège
 
@@ -78,6 +78,12 @@ AutoTiq est 100% gratuit, sans publicité, sans collecte de données, et open so
 
 "Fairtiq" est une marque déposée de Fairtiq AG. AutoTiq est une application indépendante, non affiliée, non sponsorisée et non approuvée par Fairtiq AG.
 
+AutoTiq n'est qu'un rappel : l'utilisateur reste responsable de son check-in et de la validité de son titre de transport. L'application est fournie « en l'état », sans aucune garantie. Le développeur ne peut être tenu responsable d'alertes manquées ou tardives, d'amendes ou de tout autre dommage résultant de son utilisation.
+
+🛠️ SUPPORT
+
+AutoTiq est un projet personnel gratuit, maintenu sur mon temps libre. Les réponses aux messages et aux avis, ainsi que les corrections de bugs, peuvent prendre longtemps, sans délai garanti.
+
 🗺️ DONNÉES CARTOGRAPHIQUES
 
 Tuiles de carte © Contributeurs OpenStreetMap. Données disponibles sous licence Open Database License (ODbL).
@@ -96,14 +102,14 @@ AutoTiq
 
 ### Short description (80 characters max)
 ```
-Never pay fines again for forgetting to launch Fairtiq!
+Automatic reminder to start Fairtiq when you reach your station
 ```
 
 ### Full description
 ```
-🚆 AutoTiq - Never pay fines again for forgetting to launch Fairtiq!
+🚆 AutoTiq - Automatic reminder to start Fairtiq when you reach your station
 
-AutoTiq automatically detects when users approach their usual train stations and stops, and reminds them to launch the Fairtiq app to validate their journey. No more fines for forgotten check-ins!
+AutoTiq automatically detects when users approach their usual train stations and stops, and reminds them to launch the Fairtiq app to validate their journey. Less risk of forgetting to check in!
 
 📍 Available in 9 countries: Switzerland, Liechtenstein, Germany, France, Austria, Italy, Czech Republic, Sweden, Norway
 
@@ -165,6 +171,12 @@ AutoTiq is 100% free, ad-free, no data collection, and open source.
 
 "Fairtiq" is a registered trademark of Fairtiq AG. AutoTiq is an independent application, not affiliated with, sponsored by, or endorsed by Fairtiq AG.
 
+AutoTiq is only a reminder: users remain responsible for checking in and holding a valid ticket. The app is provided "as is", without any warranty. The developer cannot be held liable for missed or late alerts, fines or any other damage resulting from its use.
+
+🛠️ SUPPORT
+
+AutoTiq is a free personal project maintained in my spare time. Replies to messages and reviews, and bug fixes, can take a long time, with no guaranteed delay.
+
 🗺️ MAP DATA
 
 Map tiles © OpenStreetMap contributors. Data available under the Open Database License (ODbL).
@@ -183,14 +195,14 @@ AutoTiq
 
 ### Kurzbeschreibung (80 Zeichen max)
 ```
-Keine Bußgelder mehr für vergessenes Starten von Fairtiq!
+Automatische Erinnerung, Fairtiq am Bahnhof zu starten
 ```
 
 ### Vollständige Beschreibung
 ```
-🚆 AutoTiq - Keine Bußgelder mehr für vergessenes Starten von Fairtiq!
+🚆 AutoTiq - Automatische Erinnerung, Fairtiq am Bahnhof zu starten
 
-AutoTiq erkennt automatisch, wenn Sie sich Ihren üblichen Bahnhöfen und Haltestellen nähern, und erinnert Sie daran, die Fairtiq-App zu starten, um Ihre Fahrt zu validieren. Keine Bußgelder mehr für vergessenes Check-in!
+AutoTiq erkennt automatisch, wenn Sie sich Ihren üblichen Bahnhöfen und Haltestellen nähern, und erinnert Sie daran, die Fairtiq-App zu starten, um Ihre Fahrt zu validieren. Weniger Risiko, das Check-in zu vergessen!
 
 📍 Verfügbar in 9 Ländern: Schweiz, Liechtenstein, Deutschland, Frankreich, Österreich, Italien, Tschechien, Schweden, Norwegen
 
@@ -252,6 +264,12 @@ AutoTiq ist 100% kostenlos, werbefrei, ohne Datensammlung und Open Source.
 
 "Fairtiq" ist eine eingetragene Marke von Fairtiq AG. AutoTiq ist eine unabhängige Anwendung, die weder mit Fairtiq AG verbunden ist, noch von ihr gesponsert oder gebilligt wird.
 
+AutoTiq ist nur eine Erinnerung: Sie bleiben für Ihr Check-in und ein gültiges Ticket selbst verantwortlich. Die App wird „wie besehen“ und ohne jede Gewährleistung bereitgestellt. Der Entwickler haftet nicht für verpasste oder verspätete Alarme, Bußgelder oder sonstige Schäden, die aus ihrer Nutzung entstehen.
+
+🛠️ SUPPORT
+
+AutoTiq ist ein kostenloses privates Projekt, das ich in meiner Freizeit pflege. Antworten auf Nachrichten und Bewertungen sowie Fehlerbehebungen können lange dauern, ohne garantierte Frist.
+
 🗺️ KARTENDATEN
 
 Kartenkacheln © OpenStreetMap-Mitwirkende. Daten verfügbar unter der Open Database License (ODbL).
@@ -270,14 +288,14 @@ AutoTiq
 
 ### Breve descrizione (80 caratteri max)
 ```
-Mai più multe per aver dimenticato di avviare Fairtiq!
+Promemoria automatico per avviare Fairtiq quando arrivi in stazione
 ```
 
 ### Descrizione completa
 ```
-🚆 AutoTiq - Mai più multe per aver dimenticato di avviare Fairtiq!
+🚆 AutoTiq - Promemoria automatico per avviare Fairtiq quando arrivi in stazione
 
-AutoTiq rileva automaticamente quando ti avvicini alle tue stazioni e fermate abituali e ti ricorda di avviare l'app Fairtiq per convalidare il viaggio. Niente più multe per check-in dimenticati!
+AutoTiq rileva automaticamente quando ti avvicini alle tue stazioni e fermate abituali e ti ricorda di avviare l'app Fairtiq per convalidare il viaggio. Meno rischio di dimenticare il check-in!
 
 📍 Disponibile in 9 paesi: Svizzera, Liechtenstein, Germania, Francia, Austria, Italia, Repubblica Ceca, Svezia, Norvegia
 
@@ -339,6 +357,12 @@ AutoTiq è 100% gratuito, senza pubblicità, senza raccolta dati e open source.
 
 "Fairtiq" è un marchio registrato di Fairtiq AG. AutoTiq è un'applicazione indipendente, non affiliata, non sponsorizzata e non approvata da Fairtiq AG.
 
+AutoTiq è solo un promemoria: resti responsabile del tuo check-in e di avere un titolo di viaggio valido. L'app è fornita "così com'è", senza alcuna garanzia. Lo sviluppatore non può essere ritenuto responsabile di avvisi mancati o in ritardo, multe o qualsiasi altro danno derivante dal suo utilizzo.
+
+🛠️ SUPPORTO
+
+AutoTiq è un progetto personale gratuito, mantenuto nel mio tempo libero. Le risposte a messaggi e recensioni, così come la correzione dei bug, possono richiedere molto tempo, senza tempi garantiti.
+
 🗺️ DATI CARTOGRAFICI
 
 Tile della mappa © Contributori OpenStreetMap. Dati disponibili sotto licenza Open Database License (ODbL).
@@ -357,14 +381,14 @@ AutoTiq
 
 ### Krátký popis (80 znaků max)
 ```
-Už žádné pokuty za zapomenuté spuštění Fairtiq!
+Automatická připomínka ke spuštění Fairtiq při příchodu na nádraží
 ```
 
 ### Úplný popis
 ```
-🚆 AutoTiq - Už žádné pokuty za zapomenuté spuštění Fairtiq!
+🚆 AutoTiq - Automatická připomínka ke spuštění Fairtiq při příchodu na nádraží
 
-AutoTiq automaticky detekuje, když se blížíte k běžným nádražím a zastávkám, a připomene vám spuštění aplikace Fairtiq pro validaci jízdy. Konec pokutám za zapomenuté check-iny!
+AutoTiq automaticky detekuje, když se blížíte k běžným nádražím a zastávkám, a připomene vám spuštění aplikace Fairtiq pro validaci jízdy. Menší riziko, že zapomenete na check-in!
 
 📍 Dostupné v 9 zemích: Švýcarsko, Lichtenštejnsko, Německo, Francie, Rakousko, Itálie, Česká republika, Švédsko, Norsko
 
@@ -426,6 +450,12 @@ AutoTiq je 100% zdarma, bez reklam, bez sběru dat a open source.
 
 "Fairtiq" je registrovaná ochranná známka společnosti Fairtiq AG. AutoTiq je nezávislá aplikace, která není spojená, sponzorovaná ani schválená společností Fairtiq AG.
 
+AutoTiq je pouze připomínka: za check-in a platnou jízdenku odpovídáte vy. Aplikace je poskytována „tak, jak je“, bez jakékoli záruky. Vývojář neodpovídá za zmeškaná nebo opožděná upozornění, pokuty ani jiné škody vzniklé jejím používáním.
+
+🛠️ PODPORA
+
+AutoTiq je bezplatný osobní projekt, který udržuji ve volném čase. Odpovědi na zprávy a recenze i opravy chyb mohou trvat dlouho, bez zaručené lhůty.
+
 🗺️ MAPOVÁ DATA
 
 Mapové dlaždice © Přispěvatelé OpenStreetMap. Data dostupná pod licencí Open Database License (ODbL).
@@ -444,14 +474,14 @@ AutoTiq
 
 ### Kort beskrivning (80 tecken max)
 ```
-Inga fler böter för att ha glömt att starta Fairtiq!
+Automatisk påminnelse om att starta Fairtiq när du kommer till stationen
 ```
 
 ### Fullständig beskrivning
 ```
-🚆 AutoTiq - Inga fler böter för att ha glömt att starta Fairtiq!
+🚆 AutoTiq - Automatisk påminnelse om att starta Fairtiq när du kommer till stationen
 
-AutoTiq upptäcker automatiskt när du närmar dig dina vanliga tåg- och hållplatser och påminner dig om att starta Fairtiq-appen för att validera din resa. Inga fler böter för glömda incheckningar!
+AutoTiq upptäcker automatiskt när du närmar dig dina vanliga tåg- och hållplatser och påminner dig om att starta Fairtiq-appen för att validera din resa. Mindre risk att glömma incheckningen!
 
 📍 Tillgänglig i 9 länder: Schweiz, Liechtenstein, Tyskland, Frankrike, Österrike, Italien, Tjeckien, Sverige, Norge
 
@@ -513,6 +543,12 @@ AutoTiq är 100% gratis, reklamfri, ingen datainsamling och öppen källkod.
 
 "Fairtiq" är ett registrerat varumärke som tillhör Fairtiq AG. AutoTiq är en oberoende applikation som inte är affilierad med, sponsrad av eller godkänd av Fairtiq AG.
 
+AutoTiq är bara en påminnelse: du ansvarar själv för din incheckning och för att ha en giltig biljett. Appen tillhandahålls "i befintligt skick", utan några garantier. Utvecklaren ansvarar inte för missade eller försenade larm, böter eller annan skada som uppstår vid användning av den.
+
+🛠️ SUPPORT
+
+AutoTiq är ett gratis privat projekt som jag underhåller på min fritid. Svar på meddelanden och recensioner samt buggfixar kan ta lång tid, utan garanterad tidsram.
+
 🗺️ KARTDATA
 
 Kartplattor © OpenStreetMap-bidragsgivare. Data tillgänglig under Open Database License (ODbL).
@@ -531,14 +567,14 @@ AutoTiq
 
 ### Kort beskrivelse (80 tegn maks)
 ```
-Aldri mer bøter for å ha glemt å starte Fairtiq!
+Automatisk påminnelse om å starte Fairtiq når du kommer til stasjonen
 ```
 
 ### Fullstendig beskrivelse
 ```
-🚆 AutoTiq - Aldri mer bøter for å ha glemt å starte Fairtiq!
+🚆 AutoTiq - Automatisk påminnelse om å starte Fairtiq når du kommer til stasjonen
 
-AutoTiq oppdager automatisk når du nærmer deg dine vanlige tog- og holdeplasser, og minner deg om å starte Fairtiq-appen for å validere reisen din. Ingen flere bøter for glemte innsjekkinger!
+AutoTiq oppdager automatisk når du nærmer deg dine vanlige tog- og holdeplasser, og minner deg om å starte Fairtiq-appen for å validere reisen din. Mindre risiko for å glemme innsjekkingen!
 
 📍 Tilgjengelig i 9 land: Sveits, Liechtenstein, Tyskland, Frankrike, Østerrike, Italia, Tsjekkia, Sverige, Norge
 
@@ -600,6 +636,12 @@ AutoTiq er 100% gratis, reklamefri, ingen datainnsamling, og åpen kildekode.
 
 "Fairtiq" er et registrert varemerke som tilhører Fairtiq AG. AutoTiq er en uavhengig applikasjon som ikke er tilknyttet, sponset av eller godkjent av Fairtiq AG.
 
+AutoTiq er bare en påminnelse: du er selv ansvarlig for innsjekking og for å ha gyldig billett. Appen leveres "som den er", uten noen garanti. Utvikleren kan ikke holdes ansvarlig for tapte eller forsinkede varsler, bøter eller annen skade som følge av bruk av den.
+
+🛠️ STØTTE
+
+AutoTiq er et gratis privat prosjekt som jeg vedlikeholder på fritiden. Svar på meldinger og anmeldelser, og feilrettinger, kan ta lang tid, uten garantert frist.
+
 🗺️ KARTDATA
 
 Kartfliser © OpenStreetMap-bidragsytere. Data tilgjengelig under Open Database License (ODbL).
@@ -618,14 +660,14 @@ AutoTiq
 
 ### Descripción corta (80 caracteres máx)
 ```
-¡No vuelvas a pagar multas por olvidar lanzar Fairtiq!
+Recordatorio automático para abrir Fairtiq al llegar a la estación
 ```
 
 ### Descripción completa
 ```
-🚆 AutoTiq - ¡No vuelvas a pagar multas por olvidar lanzar Fairtiq!
+🚆 AutoTiq - Recordatorio automático para abrir Fairtiq al llegar a la estación
 
-AutoTiq detecta automáticamente cuando te acercas a tus estaciones y paradas habituales, y te recuerda lanzar la app Fairtiq para validar tu viaje. ¡No más multas por check-ins olvidados!
+AutoTiq detecta automáticamente cuando te acercas a tus estaciones y paradas habituales, y te recuerda lanzar la app Fairtiq para validar tu viaje. ¡Menos riesgo de olvidar el check-in!
 
 📍 Disponible en 9 países: Suiza, Liechtenstein, Alemania, Francia, Austria, Italia, República Checa, Suecia, Noruega
 
@@ -687,6 +729,12 @@ AutoTiq es 100% gratis, sin publicidad, sin recopilación de datos y open source
 
 "Fairtiq" es una marca registrada de Fairtiq AG. AutoTiq es una aplicación independiente, no afiliada, no patrocinada ni respaldada por Fairtiq AG.
 
+AutoTiq es solo un recordatorio: sigues siendo responsable de tu check-in y de tener un billete válido. La aplicación se ofrece "tal cual", sin ninguna garantía. El desarrollador no se hace responsable de alertas perdidas o tardías, multas ni de ningún otro daño derivado de su uso.
+
+🛠️ SOPORTE
+
+AutoTiq es un proyecto personal gratuito que mantengo en mi tiempo libre. Las respuestas a mensajes y reseñas, así como la corrección de errores, pueden tardar mucho, sin plazo garantizado.
+
 🗺️ DATOS DEL MAPA
 
 Tiles de mapa © Colaboradores de OpenStreetMap. Datos disponibles bajo la licencia Open Database License (ODbL).
@@ -705,14 +753,14 @@ AutoTiq
 
 ### Descrição curta (80 caracteres máx)
 ```
-Nunca mais pague multas por esquecer de lançar o Fairtiq!
+Lembrete automático para abrir o Fairtiq ao chegar à estação
 ```
 
 ### Descrição completa
 ```
-🚆 AutoTiq - Nunca mais pague multas por esquecer de lançar o Fairtiq!
+🚆 AutoTiq - Lembrete automático para abrir o Fairtiq ao chegar à estação
 
-AutoTiq detecta automaticamente quando você se aproxima de suas estações e paradas habituais, e lembra você de lançar o app Fairtiq para validar sua viagem. Chega de multas por check-ins esquecidos!
+AutoTiq detecta automaticamente quando você se aproxima de suas estações e paradas habituais, e lembra você de lançar o app Fairtiq para validar sua viagem. Menos risco de esquecer o check-in!
 
 📍 Disponível em 9 países: Suíça, Liechtenstein, Alemanha, França, Áustria, Itália, República Tcheca, Suécia, Noruega
 
@@ -774,6 +822,12 @@ AutoTiq é 100% gratuito, sem publicidade, sem coleta de dados e open source.
 
 "Fairtiq" é uma marca registrada da Fairtiq AG. AutoTiq é um aplicativo independente, não afiliado, não patrocinado e não endossado pela Fairtiq AG.
 
+O AutoTiq é apenas um lembrete: continua a ser responsável pelo seu check-in e por ter um título de transporte válido. A aplicação é fornecida "tal como está", sem qualquer garantia. O programador não pode ser responsabilizado por alertas falhados ou atrasados, multas ou quaisquer outros danos resultantes da sua utilização.
+
+🛠️ SUPORTE
+
+O AutoTiq é um projeto pessoal gratuito, mantido no meu tempo livre. As respostas a mensagens e avaliações, bem como a correção de erros, podem demorar muito, sem prazo garantido.
+
 🗺️ DADOS DO MAPA
 
 Tiles do mapa © Colaboradores do OpenStreetMap. Dados disponíveis sob a licença Open Database License (ODbL).
@@ -791,10 +845,10 @@ Tiles do mapa © Colaboradores do OpenStreetMap. Dados disponíveis sob a licen�
 
 ### Mots-clés (pour l'optimisation ASO)
 **Français:**
-transport, train, fairtiq, gare, rappel, automatique, amendes, tpg, sbb, cff, transports publics, check-in
+transport, train, fairtiq, gare, rappel, automatique, transports publics, check-in
 
 **English:**
-transport, train, fairtiq, station, reminder, automatic, fines, public transport, check-in
+transport, train, fairtiq, station, reminder, automatic, public transport, check-in
 
 ### Classification du contenu
 - **Public cible:** Tout public (PEGI 3)
