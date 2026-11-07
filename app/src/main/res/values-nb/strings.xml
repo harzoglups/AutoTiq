@@ -133,6 +133,10 @@
     <string name="how_it_works_content">• Langt trykk på kartet for å legge til en sone (redigeringsdialogen åpnes automatisk)\n• Kort trykk på en sone for å vise detaljer\n• Langt trykk på en sone for å slette den\n• Konfigurer soneegenskaper: navn og aktivt tidsvindu (time:minutt)\n• Aktiver bakgrunnssporing for å overvåke din plassering\n• Når du går inn i en sone i løpet av dens aktive tidsvindu:\n  - Fairtiq starter automatisk\n  - Telefonen vibrerer (3-vibrasjonsmønster)\n  - Skjermen våkner hvis den er låst\n• Du må forlate sonen og gå inn igjen for å utløse på nytt (anti-spam)</string>
     <string name="map_data">Map Data</string>
     <string name="map_data_osm_attribution">© OpenStreetMap contributors</string>
+    <string name="legal_title">Ansvarsfraskrivelse</string>
+    <string name="legal_disclaimer">AutoTiq er en uavhengig app som ikke er tilknyttet, sponset eller godkjent av Fairtiq AG. Den er bare en påminnelse: du er selv ansvarlig for innsjekking og for å ha gyldig billett på hver reise.\n\nAutoTiq leveres \"som den er\", uten noen garanti. Utvikleren kan ikke holdes ansvarlig for tapte eller forsinkede varsler, bøter eller annen skade som følge av bruk av appen.</string>
+    <string name="legal_support">AutoTiq er et gratis privat prosjekt som jeg vedlikeholder på fritiden. Svar på meldinger og anmeldelser, og feilrettinger, kan ta lang tid, uten garantert frist. Kontakt: dev@cussou.com</string>
+    <string name="privacy_policy_link">Personvernerklæring</string>
     
     <!-- Notifications -->
     <string name="notification_channel_name">Nærhetsvarsler</string>

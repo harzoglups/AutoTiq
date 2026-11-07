@@ -136,6 +136,10 @@
     <string name="how_it_works_content">• Appui long sur la carte pour ajouter une zone (le dialogue de modification s\'ouvre automatiquement)\n• Appui court sur une zone pour voir ses détails\n• Appui long sur une zone pour la supprimer\n• Configurer les propriétés de la zone: nom et fenêtre horaire active (heure:minute)\n• Activer le suivi en arrière-plan pour surveiller votre position\n• Lorsque vous entrez dans une zone pendant sa fenêtre horaire active:\n  - Fairtiq se lance automatiquement\n  - Le téléphone vibre (motif 3 salves)\n  - L\'écran s\'allume s\'il est verrouillé\n• Vous devez sortir de la zone et y entrer à nouveau pour déclencher à nouveau (anti-spam)</string>
     <string name="map_data">Map Data</string>
     <string name="map_data_osm_attribution">© OpenStreetMap contributors</string>
+    <string name="legal_title">Avertissement</string>
+    <string name="legal_disclaimer">AutoTiq est une application indépendante, non affiliée, non sponsorisée et non approuvée par Fairtiq AG. Ce n\'est qu\'un rappel : vous restez responsable de votre check-in et de la validité de votre titre de transport pour chaque trajet.\n\nAutoTiq est fourni « en l\'état », sans aucune garantie. Le développeur ne peut être tenu responsable d\'alertes manquées ou tardives, d\'amendes ou de tout autre dommage résultant de l\'utilisation de l\'application.</string>
+    <string name="legal_support">AutoTiq est un projet personnel gratuit, maintenu sur mon temps libre. Les réponses aux messages et aux avis, ainsi que les corrections de bugs, peuvent prendre longtemps, sans délai garanti. Contact : dev@cussou.com</string>
+    <string name="privacy_policy_link">Politique de confidentialité</string>
     
     <!-- Notifications -->
     <string name="notification_channel_name">Alertes de proximité</string>

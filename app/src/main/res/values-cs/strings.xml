@@ -133,6 +133,10 @@
     <string name="how_it_works_content">• Dlouhý stisk na mapu pro přidání zóny (dialog úprav se otevře automaticky)\n• Krátký stisk na zónu pro zobrazení detailů\n• Dlouhý stisk na zónu pro její smazání\n• Konfigurace vlastností zóny: název a aktivní časové okno (hodina:minuta)\n• Povolte sledování na pozadí pro monitorování vaší polohy\n• Když vstoupíte do zóny během jejího aktivního časového okna:\n  - Fairtiq se spustí automaticky\n  - Telefon vibruje (3 vibrace)\n  - Obrazovka se probudí, pokud je zamčená\n• Musíte opustit zónu a znovu vstoupit pro opětovné spuštění (anti-spam)</string>
     <string name="map_data">Map Data</string>
     <string name="map_data_osm_attribution">© OpenStreetMap contributors</string>
+    <string name="legal_title">Upozornění</string>
+    <string name="legal_disclaimer">AutoTiq je nezávislá aplikace, která není spojena se společností Fairtiq AG, není jí sponzorována ani schválena. Je to pouze připomínka: za check-in a platnou jízdenku na každou jízdu odpovídáte vy.\n\nAutoTiq je poskytován „tak, jak je“, bez jakékoli záruky. Vývojář neodpovídá za zmeškaná nebo opožděná upozornění, pokuty ani jiné škody vzniklé používáním aplikace.</string>
+    <string name="legal_support">AutoTiq je bezplatný osobní projekt, který udržuji ve volném čase. Odpovědi na zprávy a recenze i opravy chyb mohou trvat dlouho, bez zaručené lhůty. Kontakt: dev@cussou.com</string>
+    <string name="privacy_policy_link">Zásady ochrany osobních údajů</string>
     
     <!-- Notifications -->
     <string name="notification_channel_name">Upozornění na blízkost</string>

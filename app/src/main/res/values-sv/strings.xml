@@ -133,6 +133,10 @@
     <string name="how_it_works_content">• Långtryck på kartan för att lägga till en zon (redigeringsdialogen öppnas automatiskt)\n• Kort tryck på en zon för att visa dess detaljer\n• Långtryck på en zon för att ta bort den\n• Konfigurera zonegenskaper: namn och aktivt tidsfönster (timme:minut)\n• Aktivera bakgrundsspårning för att övervaka din plats\n• När du kommer in i en zon under dess aktiva tidsfönster:\n  - Fairtiq startas automatiskt\n  - Telefonen vibrerar (3-vibrationsmönster)\n  - Skärmen vaknar om den är låst\n• Du måste lämna zonen och återvända för att utlösa igen (anti-spam)</string>
     <string name="map_data">Map Data</string>
     <string name="map_data_osm_attribution">© OpenStreetMap contributors</string>
+    <string name="legal_title">Ansvarsfriskrivning</string>
+    <string name="legal_disclaimer">AutoTiq är en fristående app som inte är ansluten till, sponsrad eller godkänd av Fairtiq AG. Den är bara en påminnelse: du ansvarar själv för din incheckning och för att ha en giltig biljett på varje resa.\n\nAutoTiq tillhandahålls \"i befintligt skick\", utan några garantier. Utvecklaren ansvarar inte för missade eller försenade larm, böter eller annan skada som uppstår vid användning av appen.</string>
+    <string name="legal_support">AutoTiq är ett gratis privat projekt som jag underhåller på min fritid. Svar på meddelanden och recensioner samt buggfixar kan ta lång tid, utan garanterad tidsram. Kontakt: dev@cussou.com</string>
+    <string name="privacy_policy_link">Integritetspolicy</string>
     
     <!-- Notifications -->
     <string name="notification_channel_name">Närhetslarm</string>
