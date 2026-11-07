@@ -149,7 +149,7 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
   GEOFENCES_REGISTERED, BOOT, ERROR
 - **Detail builders**: `diagnostics/Diagnostics.kt`; export with header in `diagnostics/DiagnosticReport.kt`
 - **UI**: Settings → Advanced options → Diagnostic log; the log screen has type filters, "Send to developer"
-  (email to dev@cussou.com with the `.txt` attached through FileProvider) and share
+  (email to dev@cussou.fr with the `.txt` attached through FileProvider) and share
 - **Location**: `ui/eventlog/`, `EventLogRepositoryImpl.kt`
 
 ### 8. Notifications and Alerts

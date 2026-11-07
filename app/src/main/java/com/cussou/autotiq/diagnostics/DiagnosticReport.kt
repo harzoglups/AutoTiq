@@ -27,7 +27,7 @@ import java.util.TimeZone
  */
 object DiagnosticReport {
 
-    const val DEVELOPER_EMAIL = "dev@cussou.com"
+    const val DEVELOPER_EMAIL = "dev@cussou.fr"
 
     private const val FAIRTIQ_PACKAGE = "com.fairtiq.android"
     private const val REPORT_DIR = "diagnostics"

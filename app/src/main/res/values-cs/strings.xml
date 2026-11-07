@@ -135,7 +135,7 @@
     <string name="map_data_osm_attribution">© OpenStreetMap contributors</string>
     <string name="legal_title">Upozornění</string>
     <string name="legal_disclaimer">AutoTiq je nezávislá aplikace, která není spojena se společností Fairtiq AG, není jí sponzorována ani schválena. Je to pouze připomínka: za check-in a platnou jízdenku na každou jízdu odpovídáte vy.\n\nAutoTiq je poskytován „tak, jak je“, bez jakékoli záruky. Vývojář neodpovídá za zmeškaná nebo opožděná upozornění, pokuty ani jiné škody vzniklé používáním aplikace.</string>
-    <string name="legal_support">AutoTiq je bezplatný osobní projekt, který udržuji ve volném čase. Odpovědi na zprávy a recenze i opravy chyb mohou trvat dlouho, bez zaručené lhůty. Kontakt: dev@cussou.com</string>
+    <string name="legal_support">AutoTiq je bezplatný osobní projekt, který udržuji ve volném čase. Odpovědi na zprávy a recenze i opravy chyb mohou trvat dlouho, bez zaručené lhůty. Kontakt: dev@cussou.fr</string>
     <string name="privacy_policy_link">Zásady ochrany osobních údajů</string>
     
     <!-- Notifications -->

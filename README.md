@@ -45,7 +45,7 @@ This way, you'll never forget to start your journey in Fairtiq, avoiding unneces
   of the last 7 days of background activity (zone entries/exits with the triggering fix, alerts sent or skipped
   and why, every worker check with position/accuracy/nearest zone, zone state changes, device conditions,
   process restarts, errors). Shared as a text file with a header (versions, settings, zones, permissions)
-  through "Send to developer" (email to dev@cussou.com) or the share sheet. Turning it off deletes it
+  through "Send to developer" (email to dev@cussou.fr) or the share sheet. Turning it off deletes it
 - **Configurable Settings**:
   - Position check frequency (seconds or minutes)
   - Proximity distance (meters)
@@ -412,7 +412,7 @@ or late alerts, fines, or any other damage resulting from its use.
 ## 🛠️ Support
 
 AutoTiq is a free personal project maintained in my spare time. Replies to issues, messages and reviews, and bug
-fixes, can take a long time, with no guaranteed delay. Contact: dev@cussou.com or
+fixes, can take a long time, with no guaranteed delay. Contact: dev@cussou.fr or
 [GitHub Issues](https://github.com/harzoglups/AutoTiq/issues).
 
 ## 📄 License

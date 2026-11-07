@@ -138,7 +138,7 @@
     <string name="map_data_osm_attribution">© OpenStreetMap contributors</string>
     <string name="legal_title">Haftungsausschluss</string>
     <string name="legal_disclaimer">AutoTiq ist eine unabhängige App, die weder mit Fairtiq AG verbunden ist noch von ihr gesponsert oder gebilligt wird. Sie ist nur eine Erinnerung: Sie bleiben für Ihr Check-in und ein gültiges Ticket auf jeder Fahrt selbst verantwortlich.\n\nAutoTiq wird „wie besehen“ und ohne jede Gewährleistung bereitgestellt. Der Entwickler haftet nicht für verpasste oder verspätete Alarme, Bußgelder oder sonstige Schäden, die aus der Nutzung der App entstehen.</string>
-    <string name="legal_support">AutoTiq ist ein kostenloses privates Projekt, das ich in meiner Freizeit pflege. Antworten auf Nachrichten und Bewertungen sowie Fehlerbehebungen können lange dauern, ohne garantierte Frist. Kontakt: dev@cussou.com</string>
+    <string name="legal_support">AutoTiq ist ein kostenloses privates Projekt, das ich in meiner Freizeit pflege. Antworten auf Nachrichten und Bewertungen sowie Fehlerbehebungen können lange dauern, ohne garantierte Frist. Kontakt: dev@cussou.fr</string>
     <string name="privacy_policy_link">Datenschutzerklärung</string>
     
     <!-- Notifications -->
