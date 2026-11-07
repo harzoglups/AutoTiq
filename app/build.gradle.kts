@@ -16,8 +16,8 @@ android {
         applicationId = "com.cussou.autotiq"
         minSdk = 26  // Aligned with Fairtiq app (Android 8.0 Oreo)
         targetSdk = 36  // Aligned with Fairtiq app
-        versionCode = 14
-        versionName = "1.12.1"
+        versionCode = 15
+        versionName = "1.13.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
