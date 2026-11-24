@@ -2,8 +2,8 @@
     <string name="app_name">AutoTiq</string>
     
     <!-- Permission strings -->
-    <string name="permission_location_rationale">AutoTiq needs access to your location to detect when you approach a saved zone.</string>
-    <string name="permission_background_location_rationale">To monitor your location in the background and automatically launch Fairtiq, AutoTiq needs the \"Allow all the time\" permission.\n\nThis permission allows the app to check your location even when the app is closed.</string>
+    <string name="permission_location_rationale">AutoTiq collects location data to show your position on the map and to detect when you enter one of your saved zones.</string>
+    <string name="permission_background_location_rationale">AutoTiq collects location data to detect when you enter one of your saved zones and open Fairtiq automatically, even when the app is closed or not in use.\n\nYour location is processed on your phone only: it is not sent to the developer or shared with third parties.\n\nIMPORTANT: On the next screen, select \"Allow all the time\".</string>
     <string name="permission_background_location_required">Background permission required</string>
     <string name="permission_background_location_button">Allow background access</string>
     <string name="permission_location_denied">Location permission denied. The app will not work properly.</string>
@@ -153,9 +153,9 @@
     <string name="onboarding_welcome_description">AutoTiq automatically launches Fairtiq when you approach your saved transit zones. Let\'s set up the necessary permissions.</string>
     <string name="get_started">Get Started</string>
     <string name="onboarding_location_title">Location Access</string>
-    <string name="onboarding_location_description">AutoTiq needs access to your location to detect when you approach a saved zone.</string>
+    <string name="onboarding_location_description">AutoTiq collects location data to show your position on the map and to detect when you enter one of your saved zones.</string>
     <string name="onboarding_background_location_title">Background Location Access</string>
-    <string name="onboarding_background_location_description">For the app to work automatically, it needs the \"Allow all the time\" permission. This allows AutoTiq to monitor your location even when the app is closed.\n\nIMPORTANT: On the next screen, select \"Allow all the time\".</string>
+    <string name="onboarding_background_location_description">AutoTiq collects location data to detect when you enter one of your saved zones and open Fairtiq automatically, even when the app is closed or not in use.\n\nYour location is processed on your phone only: it is not sent to the developer or shared with third parties.\n\nIMPORTANT: On the next screen, select \"Allow all the time\".</string>
     <string name="onboarding_battery_optimization_title">Battery Optimization</string>
     <string name="onboarding_battery_optimization_description">For reliable background detection, AutoTiq needs unrestricted battery access. On the next screen, select \"Don\'t optimize\" or \"Unrestricted\".\n\nThis ensures Android doesn\'t stop background location checks.</string>
     <string name="onboarding_notifications_title">Notifications</string>

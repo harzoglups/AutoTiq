@@ -2,8 +2,8 @@
     <string name="app_name">AutoTiq</string>
     
     <!-- Permission strings -->
-    <string name="permission_location_rationale">AutoTiq precisa de acesso à sua localização para detectar quando você se aproxima de uma zona salva.</string>
-    <string name="permission_background_location_rationale">Para monitorar sua localização em segundo plano e iniciar o Fairtiq automaticamente, o AutoTiq precisa da permissão \"Permitir sempre\".\n\nEsta permissão permite que o app verifique sua localização mesmo quando o app está fechado.</string>
+    <string name="permission_location_rationale">O AutoTiq coleta dados de localização para mostrar sua posição no mapa e detectar quando você entra em uma das suas zonas salvas.</string>
+    <string name="permission_background_location_rationale">O AutoTiq coleta dados de localização para detectar quando você entra em uma das suas zonas salvas e abrir o Fairtiq automaticamente, mesmo quando o app está fechado ou não está em uso.\n\nSua localização é processada apenas no seu celular: ela não é enviada ao desenvolvedor nem compartilhada com terceiros.\n\nIMPORTANTE: Na próxima tela, selecione \"Permitir sempre\".</string>
     <string name="permission_background_location_required">Permissão em segundo plano necessária</string>
     <string name="permission_background_location_button">Permitir acesso em segundo plano</string>
     <string name="permission_location_denied">Permissão de localização negada. O aplicativo não funcionará corretamente.</string>
@@ -150,9 +150,9 @@
     <string name="onboarding_welcome_description">O AutoTiq inicia o Fairtiq automaticamente quando você se aproxima das suas zonas de trânsito salvas. Vamos configurar as permissões necessárias.</string>
     <string name="get_started">Começar</string>
     <string name="onboarding_location_title">Acesso à localização</string>
-    <string name="onboarding_location_description">O AutoTiq precisa de acesso à sua localização para detectar quando você se aproxima de uma zona salva.</string>
+    <string name="onboarding_location_description">O AutoTiq coleta dados de localização para mostrar sua posição no mapa e detectar quando você entra em uma das suas zonas salvas.</string>
     <string name="onboarding_background_location_title">Acesso à localização em segundo plano</string>
-    <string name="onboarding_background_location_description">Para funcionar automaticamente, o app precisa da permissão \"Permitir sempre\". Isso permite ao AutoTiq monitorar sua localização mesmo quando o app está fechado.\n\nIMPORTANTE: Na próxima tela, selecione \"Permitir sempre\".</string>
+    <string name="onboarding_background_location_description">O AutoTiq coleta dados de localização para detectar quando você entra em uma das suas zonas salvas e abrir o Fairtiq automaticamente, mesmo quando o app está fechado ou não está em uso.\n\nSua localização é processada apenas no seu celular: ela não é enviada ao desenvolvedor nem compartilhada com terceiros.\n\nIMPORTANTE: Na próxima tela, selecione \"Permitir sempre\".</string>
     <string name="onboarding_battery_optimization_title">Otimização de bateria</string>
     <string name="onboarding_battery_optimization_description">Para detecção confiável em segundo plano, o AutoTiq precisa de acesso ilimitado à bateria. Na próxima tela, selecione \"Não otimizar\" ou \"Sem restrições\".\n\nIsso garante que o Android não interrompa as verificações de localização em segundo plano.</string>
     <string name="onboarding_notifications_title">Notificações</string>

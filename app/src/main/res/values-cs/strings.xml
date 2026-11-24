@@ -2,8 +2,8 @@
     <string name="app_name">AutoTiq</string>
     
     <!-- Permission strings -->
-    <string name="permission_location_rationale">AutoTiq potřebuje přístup k vaší poloze, aby detekoval, když se blížíte k uložené zóně.</string>
-    <string name="permission_background_location_rationale">Pro sledování vaší polohy na pozadí a automatické spuštění Fairtiq potřebuje AutoTiq oprávnění \"Povolit vždy\".\n\nToto oprávnění umožňuje aplikaci kontrolovat vaši polohu i když je aplikace zavřená.</string>
+    <string name="permission_location_rationale">AutoTiq shromažďuje údaje o poloze, aby zobrazil vaši polohu na mapě a zjistil, kdy vstoupíte do některé z vašich uložených zón.</string>
+    <string name="permission_background_location_rationale">AutoTiq shromažďuje údaje o poloze, aby zjistil, kdy vstoupíte do některé z vašich uložených zón, a automaticky otevřel Fairtiq, i když je aplikace zavřená nebo se nepoužívá.\n\nVaše poloha se zpracovává pouze ve vašem telefonu: není odesílána vývojáři ani sdílena s třetími stranami.\n\nDŮLEŽITÉ: Na další obrazovce vyberte \"Povolit vždy\".</string>
     <string name="permission_background_location_required">Vyžadováno oprávnění na pozadí</string>
     <string name="permission_background_location_button">Povolit přístup na pozadí</string>
     <string name="permission_location_denied">Oprávnění k poloze bylo zamítnuto. Aplikace nebude fungovat správně.</string>
@@ -150,9 +150,9 @@
     <string name="onboarding_welcome_description">AutoTiq automaticky spustí Fairtiq, když se přiblížíte k uloženým dopravním zónám. Nastavme potřebná oprávnění.</string>
     <string name="get_started">Začít</string>
     <string name="onboarding_location_title">Přístup k poloze</string>
-    <string name="onboarding_location_description">AutoTiq potřebuje přístup k vaší poloze, aby detekoval, když se blížíte k uložené zóně.</string>
+    <string name="onboarding_location_description">AutoTiq shromažďuje údaje o poloze, aby zobrazil vaši polohu na mapě a zjistil, kdy vstoupíte do některé z vašich uložených zón.</string>
     <string name="onboarding_background_location_title">Přístup k poloze na pozadí</string>
-    <string name="onboarding_background_location_description">Pro automatické fungování aplikace je potřeba oprávnění \"Povolit vždy\". To umožňuje AutoTiq sledovat vaši polohu i když je aplikace zavřená.\n\nDŮLEŽITÉ: Na další obrazovce vyberte \"Povolit vždy\".</string>
+    <string name="onboarding_background_location_description">AutoTiq shromažďuje údaje o poloze, aby zjistil, kdy vstoupíte do některé z vašich uložených zón, a automaticky otevřel Fairtiq, i když je aplikace zavřená nebo se nepoužívá.\n\nVaše poloha se zpracovává pouze ve vašem telefonu: není odesílána vývojáři ani sdílena s třetími stranami.\n\nDŮLEŽITÉ: Na další obrazovce vyberte \"Povolit vždy\".</string>
     <string name="onboarding_battery_optimization_title">Optimalizace baterie</string>
     <string name="onboarding_battery_optimization_description">Pro spolehlivou detekci na pozadí potřebuje AutoTiq neomezený přístup k baterii. Na další obrazovce vyberte \"Neoptimalizovat\" nebo \"Neomezené\".\n\nTím zajistíte, že Android nezastaví kontroly polohy na pozadí.</string>
     <string name="onboarding_notifications_title">Oznámení</string>

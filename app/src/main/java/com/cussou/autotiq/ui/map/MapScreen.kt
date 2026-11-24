@@ -122,6 +122,36 @@ fun MapScreen(
                 permissions[Manifest.permission.ACCESS_COARSE_LOCATION] == true
     }
 
+    // Prominent disclosure (Play User Data policy): explain the location use before the system prompt
+    var showLocationDisclosure by remember { mutableStateOf(false) }
+    if (showLocationDisclosure) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { showLocationDisclosure = false },
+            title = { Text(stringResource(R.string.onboarding_location_title)) },
+            text = { Text(stringResource(R.string.permission_location_rationale)) },
+            confirmButton = {
+                androidx.compose.material3.TextButton(
+                    onClick = {
+                        showLocationDisclosure = false
+                        permissionLauncher.launch(
+                            arrayOf(
+                                Manifest.permission.ACCESS_FINE_LOCATION,
+                                Manifest.permission.ACCESS_COARSE_LOCATION,
+                            )
+                        )
+                    }
+                ) {
+                    Text(stringResource(R.string.permission_allow))
+                }
+            },
+            dismissButton = {
+                androidx.compose.material3.TextButton(onClick = { showLocationDisclosure = false }) {
+                    Text(stringResource(R.string.permission_later))
+                }
+            },
+        )
+    }
+
     when (val state = uiState) {
         is MapUiState.Loading -> {
             Box(
@@ -147,14 +177,7 @@ fun MapScreen(
                     mapLayerType = state.settings.mapLayerType,
                     hasLocationPermission = hasLocationPermission,
                     savedMapPosition = savedMapPosition,
-                    onRequestPermission = {
-                        permissionLauncher.launch(
-                            arrayOf(
-                                Manifest.permission.ACCESS_FINE_LOCATION,
-                                Manifest.permission.ACCESS_COARSE_LOCATION
-                            )
-                        )
-                    },
+                    onRequestPermission = { showLocationDisclosure = true },
                     onAddPoint = { lat, lon -> 
                         // Store coordinates and show dialog instead of creating immediately
                         pendingNewPoint = Triple(lat, lon, null) // No suggested name for long press

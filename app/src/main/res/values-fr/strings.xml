@@ -2,8 +2,8 @@
     <string name="app_name">AutoTiq</string>
     
     <!-- Permission strings -->
-    <string name="permission_location_rationale">AutoTiq a besoin d\'accéder à votre position pour détecter quand vous approchez d\'une zone sauvegardée.</string>
-    <string name="permission_background_location_rationale">Pour surveiller votre position en arrière-plan et lancer automatiquement Fairtiq, AutoTiq a besoin de la permission \"Toujours autoriser\".\n\nCette permission permet à l\'application de vérifier votre position même quand l\'app est fermée.</string>
+    <string name="permission_location_rationale">AutoTiq collecte des données de localisation pour afficher votre position sur la carte et détecter quand vous entrez dans une de vos zones enregistrées.</string>
+    <string name="permission_background_location_rationale">AutoTiq collecte des données de localisation pour détecter quand vous entrez dans une de vos zones enregistrées et ouvrir Fairtiq automatiquement, même quand l\'application est fermée ou non utilisée.\n\nVotre position est traitée uniquement sur votre téléphone : elle n\'est pas envoyée au développeur ni partagée avec des tiers.\n\nIMPORTANT : Sur l\'écran suivant, sélectionnez \"Toujours autoriser\".</string>
     <string name="permission_background_location_required">Permission arrière-plan requise</string>
     <string name="permission_background_location_button">Autoriser l\'accès en arrière-plan</string>
     <string name="permission_location_denied">Permission de localisation refusée. L\'application ne pourra pas fonctionner correctement.</string>
@@ -153,9 +153,9 @@
     <string name="onboarding_welcome_description">AutoTiq lance automatiquement Fairtiq lorsque vous approchez de vos zones de transport sauvegardées. Configurons les permissions nécessaires.</string>
     <string name="get_started">Commencer</string>
     <string name="onboarding_location_title">Accès à la localisation</string>
-    <string name="onboarding_location_description">AutoTiq a besoin d\'accéder à votre position pour détecter quand vous approchez d\'une zone sauvegardée.</string>
+    <string name="onboarding_location_description">AutoTiq collecte des données de localisation pour afficher votre position sur la carte et détecter quand vous entrez dans une de vos zones enregistrées.</string>
     <string name="onboarding_background_location_title">Accès à la localisation en arrière-plan</string>
-    <string name="onboarding_background_location_description">Pour que l\'application fonctionne automatiquement, elle a besoin de la permission \"Toujours autoriser\". Cela permet à AutoTiq de surveiller votre position même quand l\'application est fermée.\n\nIMPORTANT : Sur l\'écran suivant, sélectionnez \"Toujours autoriser\".</string>
+    <string name="onboarding_background_location_description">AutoTiq collecte des données de localisation pour détecter quand vous entrez dans une de vos zones enregistrées et ouvrir Fairtiq automatiquement, même quand l\'application est fermée ou non utilisée.\n\nVotre position est traitée uniquement sur votre téléphone : elle n\'est pas envoyée au développeur ni partagée avec des tiers.\n\nIMPORTANT : Sur l\'écran suivant, sélectionnez \"Toujours autoriser\".</string>
     <string name="onboarding_battery_optimization_title">Optimisation de la batterie</string>
     <string name="onboarding_battery_optimization_description">Pour une détection fiable en arrière-plan, AutoTiq a besoin d\'un accès illimité à la batterie. Sur l\'écran suivant, sélectionnez \"Ne pas optimiser\" ou \"Illimité\".\n\nCela garantit qu\'Android ne bloque pas les vérifications de localisation en arrière-plan.</string>
     <string name="onboarding_notifications_title">Notifications</string>

@@ -2,8 +2,8 @@
     <string name="app_name">AutoTiq</string>
     
     <!-- Permission strings -->
-    <string name="permission_location_rationale">AutoTiq behöver tillgång till din plats för att upptäcka när du närmar dig en sparad zon.</string>
-    <string name="permission_background_location_rationale">För att övervaka din plats i bakgrunden och automatiskt starta Fairtiq behöver AutoTiq behörigheten \"Tillåt alltid\".\n\nDenna behörighet tillåter appen att kontrollera din plats även när appen är stängd.</string>
+    <string name="permission_location_rationale">AutoTiq samlar in platsdata för att visa din position på kartan och upptäcka när du går in i en av dina sparade zoner.</string>
+    <string name="permission_background_location_rationale">AutoTiq samlar in platsdata för att upptäcka när du går in i en av dina sparade zoner och öppna Fairtiq automatiskt, även när appen är stängd eller inte används.\n\nDin plats behandlas bara på din telefon: den skickas inte till utvecklaren och delas inte med tredje part.\n\nVIKTIGT: På nästa skärm, välj \"Tillåt alltid\".</string>
     <string name="permission_background_location_required">Bakgrundsbehörighet krävs</string>
     <string name="permission_background_location_button">Tillåt bakgrundsåtkomst</string>
     <string name="permission_location_denied">Platsbehörighet nekad. Appen kommer inte att fungera korrekt.</string>
@@ -150,9 +150,9 @@
     <string name="onboarding_welcome_description">AutoTiq startar automatiskt Fairtiq när du närmar dig dina sparade kollektivtrafikzoner. Låt oss ställa in nödvändiga behörigheter.</string>
     <string name="get_started">Kom igång</string>
     <string name="onboarding_location_title">Platsåtkomst</string>
-    <string name="onboarding_location_description">AutoTiq behöver tillgång till din plats för att upptäcka när du närmar dig en sparad zon.</string>
+    <string name="onboarding_location_description">AutoTiq samlar in platsdata för att visa din position på kartan och upptäcka när du går in i en av dina sparade zoner.</string>
     <string name="onboarding_background_location_title">Bakgrundsplatsåtkomst</string>
-    <string name="onboarding_background_location_description">För att appen ska fungera automatiskt behöver den behörigheten \"Tillåt alltid\". Detta tillåter AutoTiq att övervaka din plats även när appen är stängd.\n\nVIKTIGT: På nästa skärm, välj \"Tillåt alltid\".</string>
+    <string name="onboarding_background_location_description">AutoTiq samlar in platsdata för att upptäcka när du går in i en av dina sparade zoner och öppna Fairtiq automatiskt, även när appen är stängd eller inte används.\n\nDin plats behandlas bara på din telefon: den skickas inte till utvecklaren och delas inte med tredje part.\n\nVIKTIGT: På nästa skärm, välj \"Tillåt alltid\".</string>
     <string name="onboarding_battery_optimization_title">Batterioptimering</string>
     <string name="onboarding_battery_optimization_description">För pålitlig bakgrundsdetektering behöver AutoTiq obegränsad batteritillgång. På nästa skärm, välj \"Optimera inte\" eller \"Obegränsad\".\n\nDetta säkerställer att Android inte stoppar platskontroller i bakgrunden.</string>
     <string name="onboarding_notifications_title">Meddelanden</string>
