@@ -1,75 +1,12 @@
-# Add project specific ProGuard rules here.
+# Project-specific R8 rules.
+#
+# AndroidX (Compose, Room, WorkManager, Lifecycle), Hilt/Dagger, Retrofit and Play Services ship
+# their own consumer rules, so no broad -keep is needed here. Broad keeps block R8 and Play Console
+# flags the app for low DEX optimization. Add a narrow rule only for code reached by reflection.
 
-# Keep data classes and models
--keep class com.cussou.autotiq.domain.model.** { *; }
--keep class com.cussou.autotiq.data.local.entity.** { *; }
+# Readable stack traces in Play Console crash reports (mapping.txt is bundled in the AAB)
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
 
-# Keep Hilt generated classes
--keep class dagger.hilt.** { *; }
--keep class javax.inject.** { *; }
--keep class * extends dagger.hilt.android.internal.managers.ViewComponentManager$FragmentContextWrapper { *; }
-
-# Keep Compose and ViewModel classes
--keep class androidx.lifecycle.ViewModel { *; }
--keep class androidx.compose.** { *; }
-
-# Keep Room entities and DAOs
--keep @androidx.room.Entity class *
--keep @androidx.room.Dao class *
-
-# Keep coroutines
--keepclassmembernames class kotlinx.** {
-    volatile <fields>;
-}
-
-# Keep data class properties (for reflection)
--keepclassmembers class * {
-    public <init>(...);
-}
-
-# Keep enums
--keepclassmembers enum * {
-    public static **[] values();
-    public static ** valueOf(java.lang.String);
-}
-
-# Keep Parcelable implementations
--keepclassmembers class * implements android.os.Parcelable {
-    public static final ** CREATOR;
-}
-
-# Keep serialization
--keepattributes *Annotation*, InnerClasses
--keepattributes Signature, Exception
-
-# OsmDroid
+# osmdroid references optional classes that are not on the classpath
 -dontwarn org.osmdroid.**
--keep class org.osmdroid.** { *; }
-
-# Google Play Services Location
--keep class com.google.android.gms.location.** { *; }
--dontwarn com.google.android.gms.**
-
-# WorkManager
--keep class * extends androidx.work.Worker
--keep class * extends androidx.work.CoroutineWorker
--keepclassmembers class * extends androidx.work.Worker {
-    public <init>(android.content.Context, androidx.work.WorkerParameters);
-}
--keepclassmembers class * extends androidx.work.CoroutineWorker {
-    public <init>(android.content.Context, androidx.work.WorkerParameters);
-}
-
-# Hilt Worker with AssistedInject (CRITICAL for release builds)
-# Without these rules, @HiltWorker classes may fail to instantiate in release builds
--keep class * implements androidx.hilt.work.HiltWorkerFactory { *; }
--keep @androidx.hilt.work.HiltWorker class * { *; }
--keepclassmembers @androidx.hilt.work.HiltWorker class * {
-    @dagger.assisted.AssistedInject <init>(...);
-}
--keep class dagger.assisted.** { *; }
-
-# Geofencing
--keep class com.google.android.gms.location.Geofence { *; }
--keep class com.google.android.gms.location.GeofencingRequest { *; }
--keep class com.google.android.gms.location.GeofencingClient { *; }
