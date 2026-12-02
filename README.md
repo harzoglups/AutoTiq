@@ -58,27 +58,24 @@ This way, you'll never forget to start your journey in Fairtiq, avoiding unneces
 
 ## 📱 Installation
 
-### Method 1: Install Pre-built APK (Recommended)
+### Method 1: Google Play (Recommended)
 
-1. **Download the APK**:
-   - Go to the [Releases page](https://github.com/yourusername/AutoTiq/releases)
-   - Download the latest `AutoTiq-vX.X.X.apk` file
+Install AutoTiq from [Google Play](https://play.google.com/store/apps/details?id=com.cussou.autotiq), then
+open it and follow the onboarding wizard:
+- **IMPORTANT**: When asked for location permission, select **"Allow all the time"** (not "Only while using the app")
+- Grant notification permission (Android 13+)
 
-2. **Enable installation from unknown sources**:
-   - Open **Settings** on your Android device
-   - Go to **Security** (or **Apps & notifications** → **Advanced** → **Special app access**)
-   - Enable **Install unknown apps** for your browser or file manager
+GitHub releases list the changes of each version and no longer ship an APK.
 
-3. **Install the APK**:
-   - Open the downloaded APK file from your notifications or file manager
-   - Tap **Install**
-   - Wait for the installation to complete
+#### Coming from an APK downloaded from GitHub?
 
-4. **Grant permissions during onboarding**:
-   - Open AutoTiq
-   - Follow the onboarding wizard
-   - **IMPORTANT**: When asked for location permission, select **"Allow all the time"** (not "Only while using the app")
-   - Grant notification permission (Android 13+)
+The APKs once attached to GitHub releases were signed with a throwaway key: they can never be updated, and
+the Play Store version cannot be installed over them. To switch without losing your zones:
+
+1. In the old app, export your zones (Settings → Backup & Restore)
+2. Uninstall the old app
+3. Install AutoTiq from [Google Play](https://play.google.com/store/apps/details?id=com.cussou.autotiq)
+4. Import your zones (Settings → Backup & Restore)
 
 ### Method 2: Build from Source
 
@@ -92,7 +89,7 @@ This way, you'll never forget to start your journey in Fairtiq, avoiding unneces
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/AutoTiq.git
+git clone https://github.com/harzoglups/AutoTiq.git
 cd AutoTiq
 
 # Build the project
@@ -352,55 +349,9 @@ See [AGENTS.md](AGENTS.md) for AI agent development guidelines.
 
 ## 🚀 Releases
 
-This project uses **fully automated semantic versioning** based on conventional commits.
-
-### How It Works 🤖
-
-1. **Write commits** using conventional commit format
-2. **When ready for a release**:
-   - **Option A**: Go to Actions → "Auto Release" → Click "Run workflow" 
-   - **Option B**: Push a tag: `git push origin v1.0.0`
-3. The workflow automatically:
-   - Analyzes all commits since last release
-   - Determines the correct version bump (major/minor/patch)
-   - Builds the APK
-   - Creates the GitHub release
-
-**You control WHEN to release, the workflow decides WHAT version.**
-
-### Creating a Release
-
-#### Method 1: Manual Trigger (Recommended)
-
-1. Go to **Actions** → **Auto Release**
-2. Click **"Run workflow"**
-3. Select branch: `main`
-4. Click **"Run workflow"**
-
-The workflow analyzes your commits and creates the appropriate version automatically!
-
-#### Method 2: Push a Tag
-
-```bash
-# The tag value doesn't matter - it will be ignored
-git tag v0.0.0
-git push origin v0.0.0
-```
-
-The "Build and Release on Tag" workflow will trigger and create the correct version.
-
-### Version Bump Rules
-
-The version is determined by analyzing your commit messages:
-
-| Commit Type | Version Bump | Example |
-|-------------|--------------|---------|
-| `feat:` | **MINOR** (0.X.0) | `feat(map): add marker clustering` |
-| `fix:` | **PATCH** (0.0.X) | `fix(location): resolve GPS issue` |
-| `feat!:` or `BREAKING CHANGE:` | **MAJOR** (X.0.0) | `feat!: redesign entire API` |
-| `docs:`, `refactor:`, `chore:` | **PATCH** (0.0.X) | `docs: update README` |
-
-**Priority**: MAJOR > MINOR > PATCH. If you have both `feat:` and `fix:` commits, you'll get a MINOR bump.
+AutoTiq is published on [Google Play](https://play.google.com/store/apps/details?id=com.cussou.autotiq). Each
+version is tagged `vX.Y.Z` once it is live; pushing the tag drafts a GitHub release listing the commits since the
+previous version (no APK). See [RELEASE_GUIDE.md](RELEASE_GUIDE.md).
 
 ## ⚠️ Disclaimer
 

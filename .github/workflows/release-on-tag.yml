@@ -1,149 +1,103 @@
-name: Build and Release on Tag
+# Pushing a tag vX.Y.Z runs the unit tests and a build, then creates a draft GitHub release with notes
+# generated from the commits since the previous tag. No APK is attached: the app is distributed through
+# Google Play, whose builds are signed with Google's app signing key, so an APK built here could never
+# update a Play Store install (or be updated by one). See RELEASE_GUIDE.md.
+name: Release on Tag
 
 on:
   push:
     tags:
       - 'v*.*.*'
 
+concurrency:
+  group: release-${{ github.ref }}
+
+permissions:
+  contents: read
+
 jobs:
-  build-and-release:
+  release:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: write
-      
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          
+
+      # The tag must name the version that was built for Google Play: the workflow never rewrites it.
+      - name: Check the tag against versionName
+        id: version
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          declared=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          if [ "$version" != "$declared" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match versionName $declared in app/build.gradle.kts."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
           cache: 'gradle'
-          
-      - name: Grant execute permission for scripts
+
+      - name: Unit tests and debug build
         run: |
           chmod +x gradlew
-          chmod +x scripts/build/update-version.sh
-          
-      - name: Get previous tag
-        id: previous_tag
-        run: |
-          CURRENT_TAG=${GITHUB_REF#refs/tags/}
-          PREVIOUS_TAG=$(git describe --tags --abbrev=0 ${CURRENT_TAG}^ 2>/dev/null || echo "")
-          echo "previous_tag=$PREVIOUS_TAG" >> $GITHUB_OUTPUT
-          echo "current_tag=$CURRENT_TAG" >> $GITHUB_OUTPUT
-          echo "Current tag: $CURRENT_TAG"
-          echo "Previous tag: $PREVIOUS_TAG"
-          
-      - name: Update version in build.gradle.kts
-        run: |
-          CURRENT_TAG="${{ steps.previous_tag.outputs.current_tag }}"
-          ./scripts/build/update-version.sh "$CURRENT_TAG"
-          echo "✅ Version updated to $CURRENT_TAG"
-          
-      - name: Create debug keystore for signing
-        run: |
-          mkdir -p ~/.android
-          keytool -genkey -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
-          
+          ./gradlew test assembleDebug
+
       - name: Generate release notes from commits
-        id: release_notes
-        run: |
-          CURRENT_TAG="${{ steps.previous_tag.outputs.current_tag }}"
-          PREVIOUS_TAG="${{ steps.previous_tag.outputs.previous_tag }}"
-          
-          # Get commits between tags
-          if [ -z "$PREVIOUS_TAG" ]; then
-            COMMITS=$(git log --pretty=format:"- %s" --no-merges)
-          else
-            COMMITS=$(git log ${PREVIOUS_TAG}..${CURRENT_TAG} --pretty=format:"- %s" --no-merges)
-          fi
-          
-          # Detect bump type from commits
-          if echo "$COMMITS" | grep -q "BREAKING CHANGE\|^- feat!:\|^- fix!:"; then
-            BUMP_TYPE="major"
-          elif echo "$COMMITS" | grep -q "^- feat"; then
-            BUMP_TYPE="minor"
-          else
-            BUMP_TYPE="patch"
-          fi
-          
-          # Categorize commits
-          FEATURES=$(echo "$COMMITS" | grep "^- feat" || true)
-          FIXES=$(echo "$COMMITS" | grep "^- fix" || true)
-          DOCS=$(echo "$COMMITS" | grep "^- docs" || true)
-          REFACTOR=$(echo "$COMMITS" | grep "^- refactor" || true)
-          CHORE=$(echo "$COMMITS" | grep "^- chore" || true)
-          OTHER=$(echo "$COMMITS" | grep -v "^- feat\|^- fix\|^- docs\|^- refactor\|^- chore" || true)
-          
-          # Build release notes
-          echo "## What's Changed" > release_notes.md
-          echo "" >> release_notes.md
-          
-          if [ -n "$PREVIOUS_TAG" ]; then
-            echo "Version bump: $BUMP_TYPE ($PREVIOUS_TAG → $CURRENT_TAG)" >> release_notes.md
-            echo "" >> release_notes.md
-          fi
-          
-          if [ -n "$FEATURES" ]; then
-            echo "### ✨ Features" >> release_notes.md
-            echo "$FEATURES" >> release_notes.md
-            echo "" >> release_notes.md
-          fi
-          
-          if [ -n "$FIXES" ]; then
-            echo "### 🐛 Bug Fixes" >> release_notes.md
-            echo "$FIXES" >> release_notes.md
-            echo "" >> release_notes.md
-          fi
-          
-          if [ -n "$REFACTOR" ]; then
-            echo "### ♻️ Refactoring" >> release_notes.md
-            echo "$REFACTOR" >> release_notes.md
-            echo "" >> release_notes.md
-          fi
-          
-          if [ -n "$DOCS" ]; then
-            echo "### 📚 Documentation" >> release_notes.md
-            echo "$DOCS" >> release_notes.md
-            echo "" >> release_notes.md
-          fi
-          
-          if [ -n "$CHORE" ]; then
-            echo "### 🔧 Chores" >> release_notes.md
-            echo "$CHORE" >> release_notes.md
-            echo "" >> release_notes.md
-          fi
-          
-          if [ -n "$OTHER" ]; then
-            echo "### Other Changes" >> release_notes.md
-            echo "$OTHER" >> release_notes.md
-            echo "" >> release_notes.md
-          fi
-          
-      - name: Build Release APK
-        run: ./gradlew assembleRelease
-        
-      - name: Prepare APK
-        run: |
-          # Use release APK (signed with debug key)
-          cp app/build/outputs/apk/release/app-release.apk AutoTiq-${{ steps.previous_tag.outputs.current_tag }}.apk
-          echo "APK prepared: AutoTiq-${{ steps.previous_tag.outputs.current_tag }}.apk"
-          ls -lh AutoTiq-*.apk
-          
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v1
-        with:
-          tag_name: ${{ steps.previous_tag.outputs.current_tag }}
-          name: Release ${{ steps.previous_tag.outputs.current_tag }}
-          body_path: release_notes.md
-          draft: false
-          prerelease: false
-          files: |
-            AutoTiq-${{ steps.previous_tag.outputs.current_tag }}.apk
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          previous=$(git describe --tags --abbrev=0 "$GITHUB_REF_NAME^" 2>/dev/null || echo "")
+          if [ -z "$previous" ]; then
+            commits=$(git log --pretty=format:"- %s" --no-merges "$GITHUB_REF_NAME")
+          else
+            commits=$(git log --pretty=format:"- %s" --no-merges "$previous..$GITHUB_REF_NAME")
+          fi
+
+          section() {
+            local lines
+            lines=$(echo "$commits" | grep -E "$2" || true)
+            if [ -n "$lines" ]; then
+              printf '### %s\n%s\n\n' "$1" "$lines" >> notes.md
+            fi
+          }
+
+          {
+            echo "**Install AutoTiq from [Google Play](https://play.google.com/store/apps/details?id=com.cussou.autotiq).**"
+            echo ""
+            echo "## What's Changed"
+            echo ""
+            if [ -n "$previous" ]; then
+              echo "Changes since $previous:"
+              echo ""
+            fi
+          } > notes.md
+          section "✨ Features" '^- feat'
+          section "🐛 Bug Fixes" '^- fix'
+          section "⚡ Performance" '^- perf'
+          section "♻️ Refactoring" '^- refactor'
+          section "📚 Documentation" '^- docs'
+          section "🔧 Chores" '^- chore'
+          other=$(echo "$commits" | grep -vE '^- (feat|fix|perf|refactor|docs|chore)' || true)
+          if [ -n "$other" ]; then
+            printf '### Other Changes\n%s\n\n' "$other" >> notes.md
+          fi
+          cat notes.md
+
+      # A draft: read it, then publish it from the Releases page.
+      - name: Draft GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag \
+            --title "AutoTiq $VERSION" --notes-file notes.md

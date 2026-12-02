@@ -217,7 +217,7 @@ git tag vX.Y.Z
 git push origin vX.Y.Z
 ```
 
-This triggers GitHub workflow to create a GitHub Release with APK.
+This triggers the GitHub workflow that drafts a GitHub release (notes only, no APK; see RELEASE_GUIDE.md).
 
 ---
 
@@ -229,11 +229,9 @@ This triggers GitHub workflow to create a GitHub Release with APK.
 - Signed with production keystore
 - Uploaded manually to Play Console
 
-### GitHub Releases (APK)
-- Built automatically by GitHub Actions workflow
-- Triggered by git tags or manual dispatch
-- Signed with debug keystore (for advanced users)
-- Versions can be independent but should align
+### GitHub Releases (notes only)
+- Drafted by GitHub Actions when a tag is pushed; the tag must match `versionName`
+- No APK: Play re-signs the app with Google's key, so a GitHub APK could never update a Play install
 
 ### Source Code (build.gradle.kts)
 - Always reflects the last Play Store release version
